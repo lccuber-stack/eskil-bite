@@ -201,7 +201,7 @@
         <!-- Version / Update Check Button -->
         <button id="checkUpdateBtn" type="button" aria-label="Check App Version"
           class="px-2.5 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700/80 text-[11px] font-mono text-slate-400 hover:text-white transition flex items-center gap-1" title="Check for updates">
-          <span id="versionLabel">v1.4.1</span>
+          <span id="versionLabel">v1.5.0</span>
           <svg class="w-3.5 h-3.5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
             <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
             <path d="M3 3v5h5"/>
@@ -468,7 +468,7 @@
      * Versioned single-file application with offline resilience, dynamic icons,
      * local storage schema migration, and 4.0+ Google Maps curated venues with verified 2026 pricing.
      */
-    const APP_VERSION = 'v1.4.2';
+    const APP_VERSION = 'v1.5.0';
     const STORAGE_KEY = 'eskilbite_state_v2';
     const SCHEMA_VERSION = 2;
 
@@ -482,7 +482,8 @@
       { id: 'pizza', label: 'Pizza & Pasta', icon: '🍕' },
       { id: 'kebab', label: 'Kebab & Grill', icon: '🥙' },
       { id: 'indian', label: 'Indian & Curry', icon: '🍛' },
-      { id: 'burgers', label: 'Burgers & Bistro', icon: '🍔' }
+      { id: 'burgers', label: 'Burgers & Bistro', icon: '🍔' },
+      { id: 'cafe', label: 'Café & Lunch Bowls', icon: '🥗' }
     ];
 
     const RESTAURANTS = [
@@ -491,7 +492,7 @@
         name: 'Heat Eskilstuna',
         cuisine: 'husman',
         cuisineLabel: 'Swedish Husman & Buffet',
-        rating: 4.5,
+        rating: 4.3,
         reviews: 620,
         price: 149,
         hours: 'Mon–Fri 10:00 – 14:00',
@@ -507,10 +508,10 @@
       },
       {
         id: 'bistro-bryggan',
-        name: 'Bistro Bryggan (Eskilstuna GK)',
+        name: 'Restaurang Bistro Bryggan',
         cuisine: 'husman',
         cuisineLabel: 'Swedish Husman & Bistro',
-        rating: 4.6,
+        rating: 4.4,
         reviews: 340,
         price: 145,
         hours: 'Mon–Fri 10:30 – 15:00',
@@ -525,11 +526,11 @@
       },
       {
         id: 'pilkrog',
-        name: 'Pilkrog',
+        name: 'Pilkrogs Värdshus',
         cuisine: 'husman',
         cuisineLabel: 'Swedish Husman & Classic',
-        rating: 4.5,
-        reviews: 410,
+        rating: 4.6,
+        reviews: 457,
         price: 160,
         hours: 'Tue–Fri 11:30 – 14:00',
         address: 'Djurgårdsvägen, 633 40 Eskilstuna',
@@ -546,11 +547,11 @@
         name: 'Restaurang Jernberghska',
         cuisine: 'husman',
         cuisineLabel: 'Smørrebrød & Husman',
-        rating: 4.6,
-        reviews: 295,
+        rating: 4.5,
+        reviews: 503,
         price: 155,
         hours: 'Tue–Sat 11:30 – 14:30',
-        address: 'Rademachersmedjorna, 632 20 Eskilstuna',
+        address: 'Rademachergatan 48, 632 17 Eskilstuna',
         website: 'https://www.jernberghska.se/',
         perks: 'Historic 1650s smithy setting in Rademachersmedjorna.',
         menu: [
@@ -564,8 +565,8 @@
         name: 'Timjan Eskilstuna',
         cuisine: 'husman',
         cuisineLabel: 'Swedish Husman',
-        rating: 4.4,
-        reviews: 510,
+        rating: 4.3,
+        reviews: 788,
         price: 139,
         hours: 'Mon–Fri 10:30 – 15:00',
         address: 'Västerleden 58, 633 47 Eskilstuna',
@@ -578,15 +579,87 @@
         ]
       },
       {
+        id: 'restaurang-p2',
+        name: 'Restaurang P-2 (Munktellmuseet)',
+        cuisine: 'husman',
+        cuisineLabel: 'Swedish Husman & Lunch',
+        rating: 4.1,
+        reviews: 119,
+        price: 135,
+        hours: 'Mon–Fri 11:00 – 14:00',
+        address: 'Portgatan 2, 633 61 Eskilstuna',
+        website: 'http://p-2.se/',
+        perks: 'Located inside Munktellmuseet — includes salad buffet, bread, drink & coffee.',
+        menu: [
+          'Cured beef brisket (Rimmad oxbringa) with Dijon cream & roasted root vegetables',
+          'Salmon-stuffed flounder fillet with lobster sauce & boiled potatoes',
+          'Swedish meatballs with cream sauce & lingonberries (available every day)'
+        ]
+      },
+      {
+        id: 'gastis',
+        name: 'Gästis Eskilstuna',
+        cuisine: 'husman',
+        cuisineLabel: 'Swedish Husman & Grill',
+        rating: 4.2,
+        reviews: 212,
+        price: 139,
+        hours: 'Tue–Fri 11:00 – 14:00',
+        address: 'Köpmangatan 68, 633 40 Eskilstuna',
+        website: 'https://www.gastis.nu/',
+        perks: 'Includes salad bar, freshly baked bread, meal drink & coffee.',
+        menu: [
+          'Daily traditional Swedish husmanskost meat or fish dish',
+          'Charcoal-grilled specials & homemade burgers',
+          'Vegetarian lunch dish + crisp salad bar'
+        ]
+      },
+      {
+        id: 'torshalla-golfrestaurang',
+        name: 'Torshälla Golfrestaurang',
+        cuisine: 'husman',
+        cuisineLabel: 'Swedish Husman & Buffet',
+        rating: 4.3,
+        reviews: 107,
+        price: 139,
+        hours: 'Mon–Fri 11:00 – 14:30',
+        address: 'Brunnstavägen 21, 635 10 Eskilstuna',
+        website: 'https://www.torshallagk.se/',
+        perks: 'Scenic golf course dining — includes salad buffet, bread, drink & coffee.',
+        menu: [
+          'Dagens Husman — Hearty Swedish meat & fish dishes cooked from scratch',
+          'Weekly vegetarian & pasta option',
+          'Generous salad buffet & homemade dessert treats'
+        ]
+      },
+      {
+        id: 'bistro-wasby',
+        name: 'Bistro Wäsby (Torshälla)',
+        cuisine: 'husman',
+        cuisineLabel: 'Farmhouse Bistro & Lunch',
+        rating: 4.3,
+        reviews: 145,
+        price: 149,
+        hours: 'Wed–Sat 11:00 – 15:00',
+        address: 'Rosells väg 10, 644 36 Torshälla',
+        website: 'https://www.bistrowasby.se/',
+        perks: 'Historic Väsbyholms Gård setting with homemade pastries & seasonal menu.',
+        menu: [
+          'Seasonal farm-to-table hot lunch plate with locally sourced ingredients',
+          'Hearty homemade soup with sourdough bread & whipped butter',
+          'Artisanal cakes, fika & house gelato in summer'
+        ]
+      },
+      {
         id: 'buon-gusto',
         name: 'Buon Gusto',
-        cuisine: 'pasta',
+        cuisine: 'pizza',
         cuisineLabel: 'Homemade Pasta & Husman',
-        rating: 4.5,
+        rating: 4.7,
         reviews: 380,
         price: 135,
         hours: 'Mon–Fri 10:00 – 15:00',
-        address: 'Kungsgatan 22, 632 20 Eskilstuna',
+        address: 'Kungsgatan 64, 632 21 Eskilstuna',
         website: 'http://www.buongustoeskilstuna.se/',
         perks: 'Fresh pasta made in-house daily on an imported Italian pasta machine.',
         menu: [
@@ -604,7 +677,7 @@
         reviews: 465,
         price: 149,
         hours: 'Tue–Fri 11:00 – 13:30',
-        address: 'Gillbergavägen 44A, 632 29 Eskilstuna',
+        address: 'Gillbergavägen 44A, 632 30 Eskilstuna',
         website: 'https://www.freddes.nu/',
         perks: 'Includes Italian pizza & pasta buffet, antipasti cold table, garlic bread & freshly ground espresso/coffee.',
         menu: [
@@ -614,12 +687,30 @@
         ]
       },
       {
+        id: 'aqua-vinetto',
+        name: 'Aqua Vinetto',
+        cuisine: 'pizza',
+        cuisineLabel: 'Italian Pasta, Pizza & Grill',
+        rating: 4.1,
+        reviews: 414,
+        price: 159,
+        hours: 'Mon–Fri 11:00 – 14:30',
+        address: 'John Engellaus gata 12, 633 42 Eskilstuna',
+        website: 'https://www.aquavinetto.se/',
+        perks: 'Riverside glass terrace — includes salad buffet, garlic bread, drink, coffee & cookie.',
+        menu: [
+          'Linguine Carbonara, Scampi alla Crema, or Filetto Vinetto with beef tenderloin',
+          'Gourmet Italian Pizza (Alpacino, Mafioso, Munktells with crayfish tails)',
+          'Grilled Chicken Di Pollo or Caesar / Bresaola salads'
+        ]
+      },
+      {
         id: 'casa-nostra',
         name: 'Casa Nostra Kjula',
         cuisine: 'pizza',
         cuisineLabel: 'Italian Pizza, Pasta & Husman',
         rating: 4.4,
-        reviews: 390,
+        reviews: 397,
         price: 149,
         hours: 'Mon–Fri 11:00 – 14:30',
         address: 'Williams väg 2, 635 06 Eskilstuna',
@@ -632,11 +723,29 @@
         ]
       },
       {
+        id: 'casa-nostra-tunafors',
+        name: 'Casa Nostra Tunafors',
+        cuisine: 'pizza',
+        cuisineLabel: 'Italian Pizza & Pasta',
+        rating: 4.1,
+        reviews: 487,
+        price: 139,
+        hours: 'Mon–Fri 11:00 – 14:30',
+        address: 'Kyrkogatan 11X, 633 69 Eskilstuna',
+        website: 'http://www.casanostraeskilstuna.se/',
+        perks: 'Includes salad buffet, freshly baked bread, meal drink & coffee.',
+        menu: [
+          'Stone-baked Italian pizzas & classic Swedish kebab pizzas',
+          'Creamy pasta dishes (Beef tenderloin, Chicken pesto, Bolognese)',
+          'Hot meat & fish lunch specials + fresh salads'
+        ]
+      },
+      {
         id: 'ovest-trattoria',
         name: 'Ovest Trattoria',
         cuisine: 'pizza',
         cuisineLabel: 'Italian Trattoria & Bowls',
-        rating: 4.5,
+        rating: 4.3,
         reviews: 270,
         price: 139,
         hours: 'Mon–Fri 11:00 – 14:00',
@@ -672,8 +781,8 @@
         name: 'Tuna Mood Pizza',
         cuisine: 'pizza',
         cuisineLabel: 'Pizza, Burgers & Kebab',
-        rating: 4.3,
-        reviews: 245,
+        rating: 4.7,
+        reviews: 188,
         price: 125,
         hours: 'Mon–Fri 11:00 – 14:00',
         address: 'Västeråsvägen 21, 632 23 Eskilstuna',
@@ -683,6 +792,42 @@
           'Pizza 1–23, Kebab plate or Kebab roll',
           'Raggmunk with fried pork, Breaded Plaice (Rödspätta) or Fish & Chips',
           '150g Hamburger plate & fresh salads'
+        ]
+      },
+      {
+        id: 'romario-grill-pizzeria',
+        name: 'Romario Grill & Pizzeria',
+        cuisine: 'pizza',
+        cuisineLabel: 'Pizza, Manakish & Grill',
+        rating: 4.9,
+        reviews: 169,
+        price: 119,
+        hours: 'Mon–Fri 10:30 – 14:30',
+        address: 'Årbygatan 31, 633 45 Eskilstuna',
+        website: '',
+        perks: 'Top-rated local favorite — includes drink & pizza salad.',
+        menu: [
+          'Freshly baked stone-oven pizzas & kebab specialties',
+          'Traditional Levantine Manakish flatbreads (Za’atar, cheese, minced meat)',
+          'Charcoal grill plates & crispy falafel'
+        ]
+      },
+      {
+        id: 'hares-pizzeria',
+        name: 'Hares Pizzeria & Grill (Torshälla)',
+        cuisine: 'pizza',
+        cuisineLabel: 'Pizza, Kebab & Sallad',
+        rating: 4.0,
+        reviews: 120,
+        price: 120,
+        hours: 'Mon–Fri 11:00 – 14:00',
+        address: 'Brogatan 15, 644 32 Torshälla',
+        website: 'https://www.harespizzerie.com/',
+        perks: 'Includes pizza salad, soft drink & coffee.',
+        menu: [
+          'Classic & gourmet lunch pizzas with fresh toppings',
+          'Kebab plate, kebab roll & grilled chicken plates',
+          'Freshly tossed lunch salads'
         ]
       },
       {
@@ -705,16 +850,52 @@
         ]
       },
       {
+        id: 'spicy-hot-vasterleden',
+        name: 'Spicy Hot Västerleden',
+        cuisine: 'asian',
+        cuisineLabel: 'Thai & Asian Wok',
+        rating: 4.1,
+        reviews: 1000,
+        price: 129,
+        hours: 'Mon–Fri 11:00 – 14:30',
+        address: 'Västerleden 62, 633 47 Eskilstuna',
+        website: 'http://www.spicyhot.se/',
+        perks: 'Easy parking by Västerleden — fast wok & vegan Oumph! dishes.',
+        menu: [
+          'Pad Thai with tiger prawns, tofu, peanuts & lime',
+          'Wok-fried beef with Thai basil, chili & jasmine rice',
+          'Crispy chicken with sweet & sour sauce or Panang curry'
+        ]
+      },
+      {
+        id: 'chopchop-asian',
+        name: 'ChopChop Asian Express',
+        cuisine: 'asian',
+        cuisineLabel: 'Asian Wok, Sushi & Poké',
+        rating: 4.5,
+        reviews: 5500,
+        price: 125,
+        hours: 'Mon–Fri 11:00 – 14:30',
+        address: 'Västerleden 48, 633 47 Eskilstuna',
+        website: 'http://www.chopchop.se/',
+        perks: 'Dine-in or Drive-Thru — fresh wok, sushi & poké bowls.',
+        menu: [
+          'Korean Fried Chicken or Orange Chicken with jasmine rice',
+          'Shake Mix Sushi (nigiri & maki) or California Salmon Poké Bowl',
+          'Yakiniku beef or Spicy Cashew Chicken wok'
+        ]
+      },
+      {
         id: 'yum-yum',
-        name: 'Yum Yum Asian',
+        name: 'Yum Yum Skiftinge',
         cuisine: 'asian',
         cuisineLabel: 'Asian Buffet & Sushi',
-        rating: 4.3,
-        reviews: 490,
+        rating: 4.1,
+        reviews: 282,
         price: 135,
         hours: 'Mon–Fri 11:00 – 14:30',
-        address: 'Drottninggatan 14, 632 20 Eskilstuna',
-        website: '',
+        address: 'Vicusgatan 16, 633 54 Eskilstuna',
+        website: 'https://yumyum.se/restauranger/skiftinge/',
         perks: 'Includes sushi, hot Asian dishes, salad, drink & coffee.',
         menu: [
           'Freshly rolled Nigiri & Maki Sushi selection',
@@ -727,8 +908,8 @@
         name: 'Eskilstuna Sushi Bar',
         cuisine: 'asian',
         cuisineLabel: 'Japanese Sushi & Wok',
-        rating: 4.5,
-        reviews: 330,
+        rating: 4.6,
+        reviews: 319,
         price: 125,
         hours: 'Mon–Fri 11:00 – 15:00',
         address: 'Västra Storgatan 12, 633 42 Eskilstuna',
@@ -738,6 +919,78 @@
           'Dagens Sushi 11 pcs (3 salmon, 2 shrimp, 2 avocado, 4 maki rolls)',
           'Crispy California Rolls (10 pcs)',
           'Dagens Wok: Spicy chicken or beef with cashew nuts & rice'
+        ]
+      },
+      {
+        id: 'reiwa-sushi',
+        name: 'Reiwa Sushi Eskilstuna',
+        cuisine: 'asian',
+        cuisineLabel: 'Sushi & Poké Bowls',
+        rating: 4.4,
+        reviews: 149,
+        price: 125,
+        hours: 'Mon–Fri 11:00 – 14:30',
+        address: 'Drottninggatan 9, 632 18 Eskilstuna',
+        website: '',
+        perks: 'Includes miso soup, green tea & pickled ginger.',
+        menu: [
+          'Lunch Sushi Mix (10 or 12 pieces) with fresh salmon, tuna & avocado',
+          'Poke Bowl with marinated salmon, mango, edamame & sesame dressing',
+          'Yakiniku or Yakitori hot rice bowl'
+        ]
+      },
+      {
+        id: 'matsu-sushi',
+        name: 'Matsu Sushi (Gallerian)',
+        cuisine: 'asian',
+        cuisineLabel: 'Japanese Sushi & Hot Dishes',
+        rating: 4.4,
+        reviews: 287,
+        price: 125,
+        hours: 'Mon–Fri 11:00 – 15:00',
+        address: 'Kungsgatan 6, 632 19 Eskilstuna',
+        website: 'https://gallerianeskilstuna.se/butiker-restauranger/matsu-sushi/',
+        perks: 'Inside Gallerian — includes miso soup, salad & Japanese tea.',
+        menu: [
+          'Dagens Sushi A–D (nigiri, maki & temaki combinations)',
+          'Dagens Varma Rätter A–E (Yakiniku, Yakitori, Bibimbap, Dumplings)',
+          'Crispy Tempura & Salmon Poké Bowls'
+        ]
+      },
+      {
+        id: 'cheng-restaurang',
+        name: 'Cheng Restaurang',
+        cuisine: 'asian',
+        cuisineLabel: 'Chinese Buffet & Wok',
+        rating: 4.5,
+        reviews: 178,
+        price: 135,
+        hours: 'Mon–Fri 11:00 – 14:30',
+        address: 'Västra Storgatan 20, 633 42 Eskilstuna',
+        website: '',
+        perks: 'Popular Asian lunch buffet with sushi, hot dishes, salad & coffee.',
+        menu: [
+          'Asian Lunch Buffet with Szechuan beef, chicken cashew & fried rice',
+          'Freshly made sushi rolls, spring rolls & crispy shrimp',
+          'Three Small Dishes (Tre små rätter) & vegetarian tofu woks'
+        ]
+      },
+      {
+        id: 'laan-thong',
+        name: 'Laan Thong Thai',
+        cuisine: 'asian',
+        cuisineLabel: 'Authentic Thai Street Food',
+        rating: 4.3,
+        reviews: 170,
+        price: 125,
+        hours: 'Mon–Fri 11:00 – 14:30',
+        address: 'Östra Åsgatan 1, 632 25 Eskilstuna',
+        website: '',
+        perks: 'Authentic family-cooked Thai dishes — generous portions.',
+        menu: [
+          'Pad Kra Pao (Thai holy basil stir-fry with minced pork or chicken & fried egg)',
+          'Green or Red Thai Curry with bamboo shoots, coconut milk & jasmine rice',
+          'Authentic Pad Thai with tamarind sauce, prawns & crushed peanuts'
         ]
       },
       {
@@ -763,11 +1016,11 @@
         name: 'Kin Kitchen (Torshälla)',
         cuisine: 'asian',
         cuisineLabel: 'Asian Buffet & Tapas',
-        rating: 4.4,
-        reviews: 360,
+        rating: 4.2,
+        reviews: 1000,
         price: 139,
         hours: 'Mon–Fri 11:00 – 14:30',
-        address: 'Brovägen 1, 644 30 Torshälla (Eskilstuna)',
+        address: 'Eskilstunavägen 34, 644 30 Torshälla',
         website: 'http://www.kinkitchen.se/',
         perks: 'Asian lunch buffet & hot dishes just minutes from central Eskilstuna.',
         menu: [
@@ -799,8 +1052,8 @@
         name: 'Salih Kolgrill',
         cuisine: 'kebab',
         cuisineLabel: 'Turkish Charcoal Grill',
-        rating: 4.6,
-        reviews: 350,
+        rating: 4.8,
+        reviews: 163,
         price: 139,
         hours: 'Mon–Fri 11:00 – 14:30',
         address: 'Ridhusgatan 2, 632 19 Eskilstuna',
@@ -816,18 +1069,72 @@
         id: 'efendys',
         name: 'Efendys Kolgrill',
         cuisine: 'kebab',
-        cuisineLabel: 'Charcoal Grill & Meze',
-        rating: 4.4,
-        reviews: 410,
+        cuisineLabel: 'Charcoal Grill, Pizza & Husman',
+        rating: 4.0,
+        reviews: 269,
         price: 135,
         hours: 'Mon–Fri 11:00 – 14:30',
-        address: 'Kungsgatan 35, 632 20 Eskilstuna',
-        website: '',
-        perks: 'Includes meze salad, freshly baked Turkish bread, drink & coffee.',
+        address: 'Västeråsvägen 21 / Gap Sundins väg 2, Eskilstuna',
+        website: 'https://efendys.se/',
+        perks: 'Includes meze salad, freshly baked liba bread, drink & coffee.',
         menu: [
-          'Adana Kebab or Chicken Shish straight off the charcoal grill',
-          'Kebab or Halloumi plate with bulgur, fries & house sauces',
-          'Freshly baked bread & meze dips'
+          'Charcoal-grilled Adana Kebab or Chicken Shish with rice, bulgur or fries',
+          'Daily Swedish Husman & stone-oven pizzas',
+          'Lebanese meze plates (hummus, baba ghanoush, falafel, tabbouleh)'
+        ]
+      },
+      {
+        id: 'fatoosh',
+        name: 'Fatoosh Restaurang',
+        cuisine: 'kebab',
+        cuisineLabel: 'Lebanese Grill & Meze',
+        rating: 4.6,
+        reviews: 123,
+        price: 135,
+        hours: 'Mon–Fri 11:00 – 14:30',
+        address: 'Norra Knoopgatan 2B, 632 26 Eskilstuna',
+        website: 'https://www.fatoosh.se/',
+        perks: 'Authentic Lebanese charcoal grill — includes meze, salad, bread & coffee.',
+        menu: [
+          'Shish Taouk (marinated chicken skewers) & Kafta charcoal grill plates',
+          'Lebanese Meze Lunch Combo with hummus, moutabal, kibbeh & fattoush salad',
+          'Crispy Falafel & Halloumi grill platter'
+        ]
+      },
+      {
+        id: 'almousli',
+        name: 'Almousli Restaurang',
+        cuisine: 'kebab',
+        cuisineLabel: 'Middle Eastern Grill & Shawarma',
+        rating: 4.4,
+        reviews: 263,
+        price: 115,
+        hours: 'Mon–Fri 11:00 – 14:30',
+        address: 'Careliigatan 9, 632 19 Eskilstuna',
+        website: '',
+        perks: 'Generous Middle Eastern lunch plates with soup, salad & freshly baked bread.',
+        menu: [
+          'Charcoal-grilled kebab & chicken skewers with spiced rice or fries',
+          'Authentic Chicken & Beef Shawarma platters with garlic toum',
+          'Traditional Iraqi & Levantine stews (Qoozi / Tashreeb)'
+        ]
+      },
+      {
+        id: 'kebab-house',
+        name: 'Kebab House',
+        cuisine: 'kebab',
+        cuisineLabel: 'Kebab & Grill',
+        rating: 4.2,
+        reviews: 133,
+        price: 119,
+        hours: 'Mon–Fri 11:00 – 14:30',
+        address: 'Rademachergatan 19, 632 18 Eskilstuna',
+        website: 'https://kebab-house.se/',
+        perks: 'Central location opposite Eskilstuna-Kuriren — includes drink & salad.',
+        menu: [
+          'Kebabtallrik or Kebabrulle with homemade white & red sauces',
+          'Gyros or Chicken Kebab plate with fries & fresh vegetables',
+          'Crispy Falafel plate or roll'
         ]
       },
       {
@@ -835,8 +1142,8 @@
         name: 'Grekiska Grill & Bar',
         cuisine: 'kebab',
         cuisineLabel: 'Greek Charcoal Grill',
-        rating: 4.3,
-        reviews: 520,
+        rating: 4.1,
+        reviews: 1200,
         price: 139,
         hours: 'Mon–Fri 11:00 – 14:30',
         address: 'Fristadstorget 6, 632 20 Eskilstuna',
@@ -853,11 +1160,11 @@
         name: 'Basmati Indisk & Bengalisk',
         cuisine: 'indian',
         cuisineLabel: 'Indian & Bengali',
-        rating: 4.5,
-        reviews: 480,
+        rating: 4.4,
+        reviews: 749,
         price: 115,
         hours: 'Mon–Fri 11:00 – 15:00',
-        address: 'Kungsgatan 9, 632 20 Eskilstuna',
+        address: 'Kungsgatan 9, 632 19 Eskilstuna',
         website: 'http://basmati.se/',
         perks: 'Includes basmati rice, naan bread, salad & coffee/chai.',
         menu: [
@@ -871,11 +1178,11 @@
         name: 'Boston Burgers & More',
         cuisine: 'burgers',
         cuisineLabel: 'Smash Burgers & Pasta',
-        rating: 4.5,
+        rating: 4.6,
         reviews: 560,
         price: 149,
         hours: 'Mon–Fri 10:00 – 14:00',
-        address: 'Kungsgatan 48C, 632 20 Eskilstuna',
+        address: 'Kungsgatan 48C, 632 17 Eskilstuna',
         website: 'http://bostonburgers.se/',
         perks: 'Includes crispy fries, salad buffet & soft drink.',
         menu: [
@@ -889,8 +1196,8 @@
         name: 'Burgeriet Kjula',
         cuisine: 'burgers',
         cuisineLabel: 'Craft Smash Burgers',
-        rating: 4.6,
-        reviews: 315,
+        rating: 4.5,
+        reviews: 347,
         price: 143,
         hours: 'Mon–Fri 10:00 – 14:00',
         address: 'Williams väg 2, 635 06 Eskilstuna',
@@ -907,7 +1214,7 @@
         name: 'Smak Grill House',
         cuisine: 'burgers',
         cuisineLabel: 'Smash Burgers, Grill & Pizza',
-        rating: 4.4,
+        rating: 4.2,
         reviews: 280,
         price: 135,
         hours: 'Mon–Fri 10:30 – 14:00',
@@ -918,6 +1225,24 @@
           'Double Smash Burger with cheddar & house burger sauce',
           'Charcoal grill plates & Kebab/Gyros with fries',
           'Generously topped American pan pizza slices & salads'
+        ]
+      },
+      {
+        id: 'djurgardsgrillen',
+        name: 'Djurgårdsgrillen Eskilstuna',
+        cuisine: 'burgers',
+        cuisineLabel: 'Classic Grill & Burgers',
+        rating: 4.0,
+        reviews: 303,
+        price: 119,
+        hours: 'Mon–Fri 10:00 – 14:30',
+        address: 'Ekängsgatan 2, 633 52 Eskilstuna',
+        website: 'https://djurgårdsgrillen.se/',
+        perks: 'Fast classic Swedish grill — generous portions at great prices.',
+        menu: [
+          '150g / 200g Grill Burger or Miami Bacon Jalapeño Burger with fries',
+          'Schnitzel, Rödspätta (plaice), or Lövbiff plate with bearnaise',
+          'Kebab, Gyros & Swedish meatballs with mashed potatoes'
         ]
       },
       {
@@ -954,6 +1279,96 @@
           'Spicy Vodka Pasta, Salsiccia Truffle Pasta, or Creamy Pesto',
           'Grilled chicken with bulgur & mint yogurt',
           'Loaded taco nachos or crispy falafel bowl'
+        ]
+      },
+      {
+        id: 'cafe-tingsgarden',
+        name: 'Café Tingsgården',
+        cuisine: 'cafe',
+        cuisineLabel: 'Café Lunch & Homemade Pies',
+        rating: 4.4,
+        reviews: 390,
+        price: 125,
+        hours: 'Mon–Fri 11:00 – 14:30',
+        address: 'Rådhustorget 2, 633 40 Eskilstuna',
+        website: '',
+        perks: 'Cozy historic courtyard café — includes salad, bread & coffee.',
+        menu: [
+          'Homemade savory quiches & pies (Chevré & beetroot, Chicken pesto, Taco)',
+          'Creamy soup of the day with freshly baked bread',
+          'Gourmet sourdough sandwiches & Caesar / shrimp salads'
+        ]
+      },
+      {
+        id: 'cafe-selma',
+        name: 'Café Selma',
+        cuisine: 'cafe',
+        cuisineLabel: 'Artisan Café & Light Lunch',
+        rating: 4.7,
+        reviews: 134,
+        price: 129,
+        hours: 'Tue–Fri 11:00 – 14:30',
+        address: 'Kungsgatan 4, 632 19 Eskilstuna',
+        website: '',
+        perks: 'High-rated specialty café in central Eskilstuna.',
+        menu: [
+          'Freshly pressed focaccia & sourdough toasties with seasonal fillings',
+          'Daily warm lunch soup or wholesome grain salad bowl',
+          'Specialty pour-over coffee & homemade cardamom buns'
+        ]
+      },
+      {
+        id: 'cafe-runt-hornet',
+        name: 'Café Runt Hörnet',
+        cuisine: 'cafe',
+        cuisineLabel: 'Neighborhood Café & Lunch',
+        rating: 4.8,
+        reviews: 153,
+        price: 125,
+        hours: 'Mon–Fri 11:00 – 14:30',
+        address: 'Köpmangatan 52, 633 40 Eskilstuna',
+        website: '',
+        perks: 'Charming Gamla Staden café — homemade lunches & pastries.',
+        menu: [
+          'Homemade savory pies, lasagna & daily warm lunch specials',
+          'Hand-peeled shrimp sandwiches (Räksmörgås) & fresh salads',
+          'Freshly baked cakes & organic coffee'
+        ]
+      },
+      {
+        id: 'cafe-langtan',
+        name: 'Café Längtan',
+        cuisine: 'cafe',
+        cuisineLabel: 'Bistro Café & Salads',
+        rating: 4.4,
+        reviews: 262,
+        price: 129,
+        hours: 'Mon–Fri 11:00 – 14:30',
+        address: 'Rademachergatan 16, 632 18 Eskilstuna',
+        website: '',
+        perks: 'Popular lunch café with generous salads, warm wraps & baked potatoes.',
+        menu: [
+          'Stuffed baked potatoes with Skagen shrimp mix or chicken curry',
+          'Warm grilled paninis, Caesar salad & Halloumi bowls',
+          'Homemade pies & soup of the day'
+        ]
+      },
+      {
+        id: 'lemon-garden',
+        name: 'Lemon Garden Eskilstuna',
+        cuisine: 'cafe',
+        cuisineLabel: 'Brunch, Savory Crêpes & Bowls',
+        rating: 4.5,
+        reviews: 276,
+        price: 129,
+        hours: 'Fri–Sun 11:00 – 16:00 (Lunch/Brunch)',
+        address: 'Gränsgatan 19A, 633 42 Eskilstuna',
+        website: 'https://www.lemongarden.se/',
+        perks: 'Eskilstuna’s dedicated brunch, crêpes, waffles & smoothie spot.',
+        menu: [
+          'Savory & sweet Belgian waffles and crêpes with fresh fruit & toppings',
+          'Brunch bowls, fresh juices & specialty lattes',
+          'Pistachio, Bueno White & classic berry crêpes'
         ]
       },
       {
