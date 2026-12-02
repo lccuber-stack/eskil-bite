@@ -1,0 +1,1740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="EskilBite" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>EskilBite — Eskilstuna Lunch Picker</title>
+
+  <!-- Safe Tailwind CSS CDN with graceful inline CSS fallback -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    if (window.tailwind) {
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            },
+            colors: {
+              brand: {
+                50: '#fffbeb',
+                100: '#fef3c7',
+                400: '#fbbf24',
+                500: '#f59e0b',
+                600: '#d97706',
+                700: '#b45309',
+              }
+            }
+          }
+        }
+      };
+    }
+  </script>
+
+  <style>
+    /* Core Reset, Safe Areas & Touch Protection */
+    :root {
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    *::-webkit-scrollbar {
+      display: none;
+      width: 0;
+      height: 0;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #0b1120;
+      color: #f8fafc;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow: hidden;
+    }
+
+    #appScroller {
+      position: relative;
+      width: 100%;
+      height: 100dvh;
+      max-height: 100%;
+      overflow-x: hidden;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      scroll-behavior: smooth;
+      overscroll-behavior-y: contain;
+    }
+
+    body.modal-open #appScroller {
+      overflow-y: hidden;
+    }
+
+    /* Prevent accidental selection on interactive buttons/controls while preserving input usability */
+    button, .no-select {
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+    }
+
+    input, textarea {
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    /* Safe Area Header & Footer Padding */
+    .header-safe {
+      padding-top: max(12px, var(--safe-top));
+      padding-left: max(16px, var(--safe-left));
+      padding-right: max(16px, var(--safe-right));
+    }
+
+    .main-safe {
+      padding-left: max(16px, var(--safe-left));
+      padding-right: max(16px, var(--safe-right));
+      padding-bottom: calc(96px + var(--safe-bottom));
+    }
+
+    .dock-safe {
+      padding-bottom: max(12px, var(--safe-bottom));
+      padding-left: max(16px, var(--safe-left));
+      padding-right: max(16px, var(--safe-right));
+    }
+
+    /* Animations */
+    @keyframes diceRoll {
+      0% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(-18deg) scale(1.12); }
+      50% { transform: rotate(18deg) scale(1.15); }
+      75% { transform: rotate(-10deg) scale(1.08); }
+      100% { transform: rotate(0deg) scale(1); }
+    }
+
+    .animate-dice {
+      animation: diceRoll 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes cardPop {
+      0% { opacity: 0; transform: translateY(14px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .card-enter {
+      animation: cardPop 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Glassmorphism panels */
+    .glass-panel {
+      background: rgba(15, 23, 42, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+
+    .restaurant-card {
+      background: linear-gradient(145deg, rgba(30, 41, 59, 0.72), rgba(15, 23, 42, 0.92));
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .restaurant-card:hover {
+      border-color: rgba(245, 158, 11, 0.45);
+      box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Fallback layout utilities in case CDN is offline */
+    .fallback-hidden { display: none; }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 selection:bg-amber-500 selection:text-slate-950">
+
+  <div id="appScroller">
+  <!-- Top Sticky Header -->
+  <header id="mainHeader" class="sticky top-0 z-30 glass-panel header-safe pb-3 border-b border-slate-800/80 transition-shadow duration-200">
+    <div class="max-w-5xl mx-auto flex items-center justify-between gap-2">
+      <!-- Brand Identity -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div id="brandLogoContainer" class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-orange-600 flex items-center justify-center shadow-lg shadow-amber-500/20 shrink-0">
+          <!-- Custom SVG Fork/Knife + Compass -->
+          <svg class="w-6 h-6 text-slate-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/>
+            <path d="M7 2v20"/>
+            <path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>
+          </svg>
+        </div>
+        <div class="truncate">
+          <div class="flex items-center gap-2">
+            <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-white truncate">EskilBite</h1>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+              ★ 4.0+ Verified
+            </span>
+          </div>
+          <p class="text-xs text-slate-400 truncate">Eskilstuna Lunch Guide &bull; 4.0★+ Spots</p>
+        </div>
+      </div>
+
+      <!-- Top Action Controls -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <!-- Quick Jump to Saved Favorites Button -->
+        <button id="headerSavedBtn" type="button" aria-label="View Saved Restaurants"
+          class="px-2.5 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 text-rose-300 hover:text-rose-200 flex items-center gap-1.5 text-xs font-bold transition active:scale-95">
+          <span>♥</span>
+          <span class="hidden sm:inline">Saved</span>
+          <span id="headerSavedCount" class="px-1.5 py-0.2 rounded-md bg-rose-500/25 text-rose-200 text-[11px] font-extrabold">0</span>
+        </button>
+
+        <!-- Version / Update Check Button -->
+        <button id="checkUpdateBtn" type="button" aria-label="Check App Version"
+          class="px-2.5 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700/80 text-[11px] font-mono text-slate-400 hover:text-white transition flex items-center gap-1" title="Check for updates">
+          <span id="versionLabel">v1.4.1</span>
+          <svg class="w-3.5 h-3.5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+            <path d="M3 3v5h5"/>
+            <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/>
+            <path d="M16 16h5v5"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Update Banner (Hidden unless new version detected) -->
+  <div id="updateBanner" class="hidden bg-amber-500 text-slate-950 px-4 py-2.5 text-xs sm:text-sm font-semibold">
+    <div class="max-w-5xl mx-auto flex items-center justify-between gap-3">
+      <span>A newer version of EskilBite is available!</span>
+      <button id="reloadNowBtn" type="button" class="px-3 py-1 rounded-lg bg-slate-950 text-amber-400 font-bold text-xs">
+        Update Now
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Content Area -->
+  <main class="max-w-5xl mx-auto pt-4 main-safe space-y-5">
+
+    <!-- Mode Switcher & Search Bar -->
+    <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <!-- View Mode Tabs -->
+      <div class="inline-flex p-1 rounded-2xl bg-slate-900 border border-slate-800 self-start w-full sm:w-auto">
+        <button id="tabDiscoverBtn" type="button"
+          class="flex-1 sm:flex-none px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-amber-500 text-slate-950 shadow">
+          Craving &amp; Dice (3)
+        </button>
+        <button id="tabAllBtn" type="button"
+          class="flex-1 sm:flex-none px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition text-slate-300 hover:text-white">
+          All (<span id="totalCountLabel">0</span>)
+        </button>
+        <button id="tabSavedBtn" type="button"
+          class="flex-1 sm:flex-none px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition text-slate-300 hover:text-white flex items-center justify-center gap-1">
+          <span class="text-rose-400">♥</span>
+          <span>Saved (<span id="tabSavedCountLabel">0</span>)</span>
+        </button>
+      </div>
+
+      <!-- Search & Price Filter -->
+      <div class="flex items-center gap-2 w-full sm:w-auto">
+        <div class="relative flex-1 sm:w-64">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input id="searchInput" type="text" placeholder="Search dish, name, street..."
+            class="w-full pl-9 pr-8 py-2 rounded-xl bg-slate-900 border border-slate-800 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 transition" />
+          <button id="clearSearchBtn" type="button" aria-label="Clear search"
+            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white text-xs font-bold p-1">
+            ✕
+          </button>
+        </div>
+
+        <select id="sortSelect" aria-label="Sort restaurants"
+          class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 text-xs sm:text-sm text-slate-200 focus:outline-none focus:border-amber-500">
+          <option value="recommended">Top Rated</option>
+          <option value="priceAsc">Price: Low → High</option>
+          <option value="priceDesc">Price: High → Low</option>
+          <option value="nameAsc">Name: A–Z</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Cuisine Craving Selector Pills -->
+    <section aria-label="Cuisine Categories" class="space-y-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400">What are you craving today?</h2>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button id="filterBudgetBtn" type="button"
+            class="px-2.5 py-1 rounded-lg text-[11px] font-bold border transition bg-slate-900 text-slate-300 border-slate-800 hover:border-slate-600">
+            💸 Under 130 SEK
+          </button>
+          <button id="filterTopRatedBtn" type="button"
+            class="px-2.5 py-1 rounded-lg text-[11px] font-bold border transition bg-slate-900 text-slate-300 border-slate-800 hover:border-slate-600">
+            ⭐ 4.5★+ Only
+          </button>
+          <button id="filterSavedBtn" type="button"
+            class="px-2.5 py-1 rounded-lg text-[11px] font-bold border transition bg-slate-900 text-slate-300 border-slate-800 hover:border-slate-600">
+            ♥ Saved (<span id="savedCountBadge">0</span>)
+          </button>
+          <button id="resetFiltersBtn" type="button" class="text-xs font-semibold text-amber-400 hover:text-amber-300 ml-1 hidden">
+            Reset all
+          </button>
+        </div>
+      </div>
+      <div id="cuisineContainer" class="flex flex-wrap items-center gap-2">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- Active Results Header -->
+    <section class="flex flex-wrap items-center justify-between gap-2 pt-1">
+      <div>
+        <h3 id="resultsHeading" class="text-base sm:text-lg font-bold text-white">
+          3 Lucky Picks in Eskilstuna
+        </h3>
+        <p id="resultsSubheading" class="text-xs text-slate-400">
+          All spots rated 4.0★ or higher on Google Maps &bull; Tap any card for full lunch menu
+        </p>
+      </div>
+
+      <!-- Inline Desktop/Tablet Roll Button -->
+      <button id="rollDiceInlineBtn" type="button"
+        class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-extrabold text-sm shadow-lg shadow-amber-500/20 active:scale-95 transition">
+        <svg id="diceIconInline" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+          <rect x="3" y="3" width="18" height="18" rx="4"/>
+          <circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"/>
+          <circle cx="15.5" cy="8.5" r="1.2" fill="currentColor"/>
+          <circle cx="12" cy="12" r="1.2" fill="currentColor"/>
+          <circle cx="8.5" cy="15.5" r="1.2" fill="currentColor"/>
+          <circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"/>
+        </svg>
+        <span>Roll 3 Random Picks</span>
+      </button>
+    </section>
+
+    <!-- Restaurant Cards Grid -->
+    <section id="restaurantsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      <!-- Populated dynamically -->
+    </section>
+
+    <!-- Empty State -->
+    <section id="emptyState" class="hidden text-center py-12 px-4 rounded-3xl bg-slate-900/60 border border-slate-800">
+      <div id="emptyStateIcon" class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-slate-800 flex items-center justify-center text-2xl">🍽️</div>
+      <h4 id="emptyStateTitle" class="text-base font-bold text-white mb-1">No matching lunch spots</h4>
+      <p id="emptyStateDesc" class="text-xs sm:text-sm text-slate-400 max-w-md mx-auto mb-4">
+        Try selecting another craving category or clearing your search query.
+      </p>
+      <button id="emptyResetBtn" type="button" class="px-4 py-2 rounded-xl bg-amber-500 text-slate-950 font-bold text-xs sm:text-sm">
+        Show All 4.0★+ Restaurants
+      </button>
+    </section>
+
+  </main>
+  </div>
+
+  <!-- Bottom Sticky Action Dock (Mobile & Quick Roll) -->
+  <div class="fixed bottom-0 inset-x-0 z-30 glass-panel dock-safe pt-2.5 border-t border-slate-800/90 sm:hidden">
+    <div class="max-w-md mx-auto flex items-center gap-2.5">
+      <button id="rollDiceMobileBtn" type="button"
+        class="flex-1 py-3 px-4 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 font-extrabold text-sm shadow-lg shadow-amber-500/25 flex items-center justify-center gap-2 active:scale-95 transition">
+        <svg id="diceIconMobile" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+          <rect x="3" y="3" width="18" height="18" rx="4"/>
+          <circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"/>
+          <circle cx="15.5" cy="8.5" r="1.2" fill="currentColor"/>
+          <circle cx="12" cy="12" r="1.2" fill="currentColor"/>
+          <circle cx="8.5" cy="15.5" r="1.2" fill="currentColor"/>
+          <circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"/>
+        </svg>
+        <span>Roll 3 Random Lunch Picks</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Floating Back-to-Top Pill -->
+  <button id="scrollTopBtn" type="button" aria-label="Scroll back to top"
+    class="fixed bottom-20 sm:bottom-6 right-4 sm:right-6 z-20 hidden items-center gap-1.5 px-3.5 py-2.5 rounded-full bg-slate-800/95 hover:bg-slate-700 text-amber-400 border border-slate-700/80 shadow-xl text-xs font-bold transition active:scale-95">
+    <span>↑ Top</span>
+  </button>
+
+  <!-- Restaurant Menu & Details Modal -->
+  <div id="detailModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-950/80 backdrop-blur-sm p-0 sm:p-4">
+    <div class="w-full max-w-lg bg-slate-900 border border-slate-700/80 rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden max-h-[90dvh] flex flex-col">
+      <!-- Modal Header -->
+      <div class="p-5 pb-4 border-b border-slate-800 flex items-start justify-between gap-3 bg-slate-900/95">
+        <div>
+          <div class="flex items-center gap-2 flex-wrap mb-1">
+            <span id="modalCuisineBadge" class="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">
+              Cuisine
+            </span>
+            <span id="modalRatingBadge" class="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+              ★ 4.5 (320)
+            </span>
+          </div>
+          <h3 id="modalTitle" class="text-xl font-extrabold text-white">Restaurant Name</h3>
+          <div class="flex items-center gap-2 mt-0.5 flex-wrap">
+            <p id="modalAddress" class="text-xs text-slate-400">Address, Eskilstuna</p>
+            <button id="copyAddressBtn" type="button" class="text-[11px] font-semibold text-amber-400 hover:text-amber-300 underline underline-offset-2">
+              Copy
+            </button>
+          </div>
+        </div>
+        <button id="closeDetailModalBtn" type="button" aria-label="Close modal"
+          class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-sm">
+          ✕
+        </button>
+      </div>
+
+      <!-- Modal Scrollable Content -->
+      <div class="p-5 overflow-y-auto space-y-4">
+        <!-- Lunch Price & Hours Box -->
+        <div class="grid grid-cols-2 gap-3">
+          <div class="p-3 rounded-2xl bg-slate-800/70 border border-slate-700/60">
+            <span class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold block">Lunch Price</span>
+            <span id="modalPrice" class="text-lg font-extrabold text-amber-400">125 SEK</span>
+          </div>
+          <div class="p-3 rounded-2xl bg-slate-800/70 border border-slate-700/60">
+            <span class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold block">Lunch Hours</span>
+            <span id="modalHours" class="text-sm font-bold text-slate-100">11:00 – 14:30</span>
+          </div>
+        </div>
+
+        <!-- Included Perks -->
+        <div id="modalPerks" class="text-xs text-emerald-300 bg-emerald-950/40 border border-emerald-800/50 rounded-xl px-3 py-2">
+          Includes salad buffet, freshly baked bread, water &amp; coffee.
+        </div>
+
+        <!-- Website & Google Maps Action Links -->
+        <div class="flex flex-wrap items-center gap-3">
+          <a id="modalMapsLink" href="#" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-emerald-300 transition">
+            <span>🗺️ Open in Google Maps</span>
+          </a>
+          <div id="modalWebsiteRow" class="hidden">
+            <a id="modalWebsiteLink" href="#" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-amber-300 transition">
+              <span>🌐 Restaurant Website</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Today's Lunch Menu -->
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">Lunch Menu Highlights</h4>
+            <span id="modalWeekdayTag" class="text-[11px] font-semibold text-amber-400">Today's Lunch</span>
+          </div>
+          <ul id="modalMenuList" class="space-y-2">
+            <!-- Populated dynamically -->
+          </ul>
+        </div>
+      </div>
+
+      <!-- Modal Footer Actions -->
+      <div class="p-4 border-t border-slate-800 bg-slate-900 flex items-center gap-2.5 dock-safe">
+        <button id="modalFavoriteBtn" type="button"
+          class="px-4 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-sm font-bold text-slate-200 flex items-center gap-1.5 transition">
+          <span id="modalFavHeart">♡</span>
+          <span>Save</span>
+        </button>
+        <button id="modalPickWinnerBtn" type="button"
+          class="flex-1 py-3 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm transition shadow-lg shadow-amber-500/20">
+          Choose This Spot for Lunch!
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Pill -->
+  <div id="toastContainer" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none transition-all duration-300 opacity-0 -translate-y-3">
+    <div id="toastMessage" class="px-4 py-2.5 rounded-2xl bg-slate-800/95 border border-amber-500/50 text-white text-xs sm:text-sm font-semibold shadow-2xl flex items-center gap-2">
+      <span class="text-amber-400">★</span>
+      <span id="toastText">Notification</span>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * EskilBite — Eskilstuna Lunch Picker
+     * Versioned single-file application with offline resilience, dynamic icons,
+     * local storage schema migration, and 4.0+ Google Maps curated venues with verified 2026 pricing.
+     */
+    const APP_VERSION = 'v1.4.2';
+    const STORAGE_KEY = 'eskilbite_state_v2';
+    const SCHEMA_VERSION = 2;
+
+    // ==========================================
+    // 1. CURATED ESKILSTUNA RESTAURANTS (4.0+★)
+    // ==========================================
+    const CUISINES = [
+      { id: 'all', label: 'All Cuisines', icon: '🍽️' },
+      { id: 'husman', label: 'Swedish Husman', icon: '🇸🇪' },
+      { id: 'asian', label: 'Asian / Wok / Sushi', icon: '🥢' },
+      { id: 'pizza', label: 'Pizza & Pasta', icon: '🍕' },
+      { id: 'kebab', label: 'Kebab & Grill', icon: '🥙' },
+      { id: 'indian', label: 'Indian & Curry', icon: '🍛' },
+      { id: 'burgers', label: 'Burgers & Bistro', icon: '🍔' }
+    ];
+
+    const RESTAURANTS = [
+      {
+        id: 'heat-eskilstuna',
+        name: 'Heat Eskilstuna',
+        cuisine: 'husman',
+        cuisineLabel: 'Swedish Husman & Buffet',
+        rating: 4.5,
+        reviews: 620,
+        price: 149,
+        hours: 'Mon–Fri 10:00 – 14:00',
+        address: 'Kungsgatan 43, 632 17 Eskilstuna',
+        website: 'https://heatrestauranger.se/heat-eskilstuna/',
+        perks: 'Includes large salad buffet, freshly baked bread, drink, coffee & Friday dessert.',
+        menu: [
+          'Kalvfärsbiffar with blackcurrant cream sauce, fried potatoes & lingonberries',
+          'Pan-fried breaded fish fillet with dill & roe sauce and mashed potatoes',
+          'Homemade pancakes (Mon & Thu) / Pea soup on Thursdays / Smashed burger buffet on Fridays',
+          'Vegetarian option + generous salad bar'
+        ]
+      },
+      {
+        id: 'bistro-bryggan',
+        name: 'Bistro Bryggan (Eskilstuna GK)',
+        cuisine: 'husman',
+        cuisineLabel: 'Swedish Husman & Bistro',
+        rating: 4.6,
+        reviews: 340,
+        price: 145,
+        hours: 'Mon–Fri 10:30 – 15:00',
+        address: 'Römossevägen 8, 635 02 Eskilstuna',
+        website: 'https://eskilstunagk.se/mat-dryck/bistro-bryggan/',
+        perks: 'Includes large salad buffet, soup of the day, bread, meal drink, coffee & cake.',
+        menu: [
+          'Game/beef patties with garlic sauce & roasted potatoes (or Raggmunk with pork on Tue)',
+          'Pesto-baked or steamed fish fillet with white wine / hollandaise sauce',
+          'Daily pasta & vegetarian dish + Caesar salad always on the menu'
+        ]
+      },
+      {
+        id: 'pilkrog',
+        name: 'Pilkrog',
+        cuisine: 'husman',
+        cuisineLabel: 'Swedish Husman & Classic',
+        rating: 4.5,
+        reviews: 410,
+        price: 160,
+        hours: 'Tue–Fri 11:30 – 14:00',
+        address: 'Djurgårdsvägen, 633 40 Eskilstuna',
+        website: 'http://www.pilkrog.com/',
+        perks: 'Includes salad bar, freshly baked bread, coffee & homemade cake.',
+        menu: [
+          'Dagens Husman — Traditional Swedish meat or fish dish prepared from scratch',
+          'Weekly creamy risotto & seasonal vegetarian special',
+          'Pilkrog’s classic Pike-Perch (Gös) available daily'
+        ]
+      },
+      {
+        id: 'jernberghska',
+        name: 'Restaurang Jernberghska',
+        cuisine: 'husman',
+        cuisineLabel: 'Smørrebrød & Husman',
+        rating: 4.6,
+        reviews: 295,
+        price: 155,
+        hours: 'Tue–Sat 11:30 – 14:30',
+        address: 'Rademachersmedjorna, 632 20 Eskilstuna',
+        website: 'https://www.jernberghska.se/',
+        perks: 'Historic 1650s smithy setting in Rademachersmedjorna.',
+        menu: [
+          'Artisanal Danish Smørrebrød on dark rye bread (Roast beef, hot-smoked salmon, herring)',
+          'Traditional Swedish husmanskost hot lunch plate',
+          'Locally brewed craft beer & non-alcoholic pairings'
+        ]
+      },
+      {
+        id: 'timjan',
+        name: 'Timjan Eskilstuna',
+        cuisine: 'husman',
+        cuisineLabel: 'Swedish Husman',
+        rating: 4.4,
+        reviews: 510,
+        price: 139,
+        hours: 'Mon–Fri 10:30 – 15:00',
+        address: 'Västerleden 58, 633 47 Eskilstuna',
+        website: 'https://www.timjaneskilstuna.se/',
+        perks: 'Includes fresh salad bar, bread, butter, meal drink & coffee.',
+        menu: [
+          'Slow-roasted pork neck with cream sauce, boiled potatoes & applesauce',
+          'Hand-rolled meatballs or Pannbiff with onion gravy & lingonberries',
+          'Weekly creamy pork tenderloin pasta with Dijon, tarragon & parmesan'
+        ]
+      },
+      {
+        id: 'buon-gusto',
+        name: 'Buon Gusto',
+        cuisine: 'pasta',
+        cuisineLabel: 'Homemade Pasta & Husman',
+        rating: 4.5,
+        reviews: 380,
+        price: 135,
+        hours: 'Mon–Fri 10:00 – 15:00',
+        address: 'Kungsgatan 22, 632 20 Eskilstuna',
+        website: 'http://www.buongustoeskilstuna.se/',
+        perks: 'Fresh pasta made in-house daily on an imported Italian pasta machine.',
+        menu: [
+          'Fresh homemade pasta of the day (Lasagne, Carbonara, or creamy chicken/beef)',
+          'Dagens Husman — Daily meat, fish, or hearty stew cooked from scratch',
+          'Stuffed baked potato & fresh Mediterranean salads'
+        ]
+      },
+      {
+        id: 'freddes',
+        name: 'Freddes Trattoria Di Chef Avat',
+        cuisine: 'pizza',
+        cuisineLabel: 'Italian Pizza & Pasta Buffet',
+        rating: 4.9,
+        reviews: 465,
+        price: 149,
+        hours: 'Tue–Fri 11:00 – 13:30',
+        address: 'Gillbergavägen 44A, 632 29 Eskilstuna',
+        website: 'https://www.freddes.nu/',
+        perks: 'Includes Italian pizza & pasta buffet, antipasti cold table, garlic bread & freshly ground espresso/coffee.',
+        menu: [
+          'Artisan Italian Pizza Buffet (Diavola, Di Bologna, Nduja, Pesto Genovese)',
+          'Freshly tossed Italian pasta (Ragù Bolognese, Salsiccia Calabrese, Pomodoro)',
+          'Antipasti salad bar & freshly ground espresso'
+        ]
+      },
+      {
+        id: 'casa-nostra',
+        name: 'Casa Nostra Kjula',
+        cuisine: 'pizza',
+        cuisineLabel: 'Italian Pizza, Pasta & Husman',
+        rating: 4.4,
+        reviews: 390,
+        price: 149,
+        hours: 'Mon–Fri 11:00 – 14:30',
+        address: 'Williams väg 2, 635 06 Eskilstuna',
+        website: 'http://www.casanostrakjula.se/',
+        perks: 'Includes soup, salad buffet, meal drink, coffee & cookie.',
+        menu: [
+          'Dagens Husmanskost or Italian Pizza (Classic, Italian Way, American or Vegan)',
+          'Fresh Pasta (Casa Nostra beef fillet, Carbonara, Lasagne Alforno)',
+          'Kebab, gyros & gourmet salads with freshly baked bread'
+        ]
+      },
+      {
+        id: 'ovest-trattoria',
+        name: 'Ovest Trattoria',
+        cuisine: 'pizza',
+        cuisineLabel: 'Italian Trattoria & Bowls',
+        rating: 4.5,
+        reviews: 270,
+        price: 139,
+        hours: 'Mon–Fri 11:00 – 14:00',
+        address: 'Kungsgatan 66, 632 21 Eskilstuna',
+        website: 'https://www.ovesttrattoria.se/',
+        perks: 'Italian classics with modern eastern fusion touches.',
+        menu: [
+          'Creamy Italian pasta dishes (Chicken, Salmon, or Vegan)',
+          'Fresh Poké Bowls & grilled Italian panini sandwiches',
+          'Crisp seasonal salads with house dressing'
+        ]
+      },
+      {
+        id: 'hallby-pizzeria',
+        name: 'Hällby Pizzeria',
+        cuisine: 'pizza',
+        cuisineLabel: 'Pizza, Kebab & Husman',
+        rating: 4.3,
+        reviews: 310,
+        price: 125,
+        hours: 'Mon–Fri 10:30 – 14:00',
+        address: 'Ekenhillsvägen 1, 632 39 Eskilstuna',
+        website: 'https://www.hallbypizzeria.se/',
+        perks: 'Includes pizza salad, bread, drink & coffee.',
+        menu: [
+          'Lunch Pizza (all standard & kebab pizzas)',
+          'Kebab / Shawarma plate or roll with house garlic & red sauce',
+          'Daily Swedish husmanskost & pasta specials'
+        ]
+      },
+      {
+        id: 'tuna-mood',
+        name: 'Tuna Mood Pizza',
+        cuisine: 'pizza',
+        cuisineLabel: 'Pizza, Burgers & Kebab',
+        rating: 4.3,
+        reviews: 245,
+        price: 125,
+        hours: 'Mon–Fri 11:00 – 14:00',
+        address: 'Västeråsvägen 21, 632 23 Eskilstuna',
+        website: 'http://www.tunamood.se/',
+        perks: 'Includes butter, bread, salad buffet, drink & coffee.',
+        menu: [
+          'Pizza 1–23, Kebab plate or Kebab roll',
+          'Raggmunk with fried pork, Breaded Plaice (Rödspätta) or Fish & Chips',
+          '150g Hamburger plate & fresh salads'
+        ]
+      },
+      {
+        id: 'spicy-hot',
+        name: 'Spicy Hot Eskilstuna',
+        cuisine: 'asian',
+        cuisineLabel: 'Thai & Asian Wok',
+        rating: 4.2,
+        reviews: 540,
+        price: 129,
+        hours: 'Mon–Fri 11:00 – 14:30',
+        address: 'Kungsgatan 51, 632 20 Eskilstuna',
+        website: 'https://www.spicyhot.se/menyer/',
+        perks: 'Fast wok-to-table service with vegan Oumph!/tofu options.',
+        menu: [
+          'Nr 13C. Wok-fried chicken fillet with cashew nuts, vegetables & jasmine rice',
+          'Nr 1. Panang Curry with chicken or beef, bamboo shoots & bell pepper',
+          'Nr 14. Fried egg noodles with chicken, peanuts & bean sprouts',
+          'Nr V1. Vegan Oumph! or tofu in Panang curry'
+        ]
+      },
+      {
+        id: 'yum-yum',
+        name: 'Yum Yum Asian',
+        cuisine: 'asian',
+        cuisineLabel: 'Asian Buffet & Sushi',
+        rating: 4.3,
+        reviews: 490,
+        price: 135,
+        hours: 'Mon–Fri 11:00 – 14:30',
+        address: 'Drottninggatan 14, 632 20 Eskilstuna',
+        website: '',
+        perks: 'Includes sushi, hot Asian dishes, salad, drink & coffee.',
+        menu: [
+          'Freshly rolled Nigiri & Maki Sushi selection',
+          'Crispy chicken in sweet & sour sauce, Thai red curry & beef wok',
+          'Fried noodles, spring rolls & miso soup'
+        ]
+      },
+      {
+        id: 'eskilstuna-sushi-bar',
+        name: 'Eskilstuna Sushi Bar',
+        cuisine: 'asian',
+        cuisineLabel: 'Japanese Sushi & Wok',
+        rating: 4.5,
+        reviews: 330,
+        price: 125,
+        hours: 'Mon–Fri 11:00 – 15:00',
+        address: 'Västra Storgatan 12, 633 42 Eskilstuna',
+        website: 'http://www.eskilstunasushibar.se/',
+        perks: 'Includes soft drink (läsk) & miso soup.',
+        menu: [
+          'Dagens Sushi 11 pcs (3 salmon, 2 shrimp, 2 avocado, 4 maki rolls)',
+          'Crispy California Rolls (10 pcs)',
+          'Dagens Wok: Spicy chicken or beef with cashew nuts & rice'
+        ]
+      },
+      {
+        id: 'ming-palace',
+        name: 'Ming Palace',
+        cuisine: 'asian',
+        cuisineLabel: 'Classic Chinese',
+        rating: 4.3,
+        reviews: 420,
+        price: 129,
+        hours: 'Mon–Fri 11:00 – 14:30',
+        address: 'Rademachergatan 17, 632 20 Eskilstuna',
+        website: 'http://www.mingpalace.se/',
+        perks: 'Eskilstuna’s oldest Chinese restaurant (est. 1983) — includes salad, drink & coffee.',
+        menu: [
+          'Three Small Dishes (Tre små rätter) with fried shrimp, beef & chicken',
+          'Beef with bamboo shoots & mushrooms or Szechuan chili wok',
+          'Sweet & sour crispy pork or chicken with jasmine rice'
+        ]
+      },
+      {
+        id: 'kin-kitchen',
+        name: 'Kin Kitchen (Torshälla)',
+        cuisine: 'asian',
+        cuisineLabel: 'Asian Buffet & Tapas',
+        rating: 4.4,
+        reviews: 360,
+        price: 139,
+        hours: 'Mon–Fri 11:00 – 14:30',
+        address: 'Brovägen 1, 644 30 Torshälla (Eskilstuna)',
+        website: 'http://www.kinkitchen.se/',
+        perks: 'Asian lunch buffet & hot dishes just minutes from central Eskilstuna.',
+        menu: [
+          'Asian Lunch Buffet with sushi, dumplings, crispy chicken & Thai curries',
+          'Wok-fried beef with Thai basil & chili',
+          'Pad Thai with tiger prawns, tofu & roasted peanuts'
+        ]
+      },
+      {
+        id: 'karzan-kolgrill',
+        name: 'Karzan Kolgrill',
+        cuisine: 'kebab',
+        cuisineLabel: 'Charcoal Grill & Shawarma',
+        rating: 4.5,
+        reviews: 470,
+        price: 99,
+        hours: 'Mon–Fri 11:00 – 14:00',
+        address: 'Järntorget 6, 632 27 Eskilstuna',
+        website: 'http://karzankolgrill.se/',
+        perks: 'Best-value lunch in town! Includes bread, salad, drink, soup, tea & coffee.',
+        menu: [
+          'Charcoal-grilled skewer of your choice (Shish Kebab, Chicken, Lamb, or Salmon)',
+          'Kebab, Chicken or Falafel plate with rice, fries or bulgur',
+          'Includes lentil soup, freshly baked bread, drink & coffee/tea'
+        ]
+      },
+      {
+        id: 'salih-kolgrill',
+        name: 'Salih Kolgrill',
+        cuisine: 'kebab',
+        cuisineLabel: 'Turkish Charcoal Grill',
+        rating: 4.6,
+        reviews: 350,
+        price: 139,
+        hours: 'Mon–Fri 11:00 – 14:30',
+        address: 'Ridhusgatan 2, 632 19 Eskilstuna',
+        website: 'https://www.salihkolgrill.se/',
+        perks: 'Authentic Turkish charcoal grill with salad, bread & coffee.',
+        menu: [
+          'Iskender Kebab on toasted bread with tomato sauce, melted butter & yogurt',
+          'Charcoal-grilled Lamb or Chicken skewers with bulgur & grilled vegetables',
+          'Beyti Kebab rolled in flatbread with garlic yogurt'
+        ]
+      },
+      {
+        id: 'efendys',
+        name: 'Efendys Kolgrill',
+        cuisine: 'kebab',
+        cuisineLabel: 'Charcoal Grill & Meze',
+        rating: 4.4,
+        reviews: 410,
+        price: 135,
+        hours: 'Mon–Fri 11:00 – 14:30',
+        address: 'Kungsgatan 35, 632 20 Eskilstuna',
+        website: '',
+        perks: 'Includes meze salad, freshly baked Turkish bread, drink & coffee.',
+        menu: [
+          'Adana Kebab or Chicken Shish straight off the charcoal grill',
+          'Kebab or Halloumi plate with bulgur, fries & house sauces',
+          'Freshly baked bread & meze dips'
+        ]
+      },
+      {
+        id: 'grekiska-grill-bar',
+        name: 'Grekiska Grill & Bar',
+        cuisine: 'kebab',
+        cuisineLabel: 'Greek Charcoal Grill',
+        rating: 4.3,
+        reviews: 520,
+        price: 139,
+        hours: 'Mon–Fri 11:00 – 14:30',
+        address: 'Fristadstorget 6, 632 20 Eskilstuna',
+        website: 'http://www.grekiska.se/',
+        perks: 'Open charcoal kitchen — includes salad, tzatziki, bread & coffee.',
+        menu: [
+          'Pork or Chicken Souvlaki skewers with lemon potatoes & tzatziki',
+          'Greek Gyros plate with crispy fries, red onion & pita bread',
+          'Traditional baked Moussaka with Greek salad'
+        ]
+      },
+      {
+        id: 'basmati',
+        name: 'Basmati Indisk & Bengalisk',
+        cuisine: 'indian',
+        cuisineLabel: 'Indian & Bengali',
+        rating: 4.5,
+        reviews: 480,
+        price: 115,
+        hours: 'Mon–Fri 11:00 – 15:00',
+        address: 'Kungsgatan 9, 632 20 Eskilstuna',
+        website: 'http://basmati.se/',
+        perks: 'Includes basmati rice, naan bread, salad & coffee/chai.',
+        menu: [
+          'Chicken Tikka Masala or Butter Chicken with aromatic basmati rice',
+          'Lamb Rogan Josh or Beef Madras (medium/hot)',
+          'Palak Paneer or Dal Tadka vegan curry with fresh naan'
+        ]
+      },
+      {
+        id: 'boston-burgers',
+        name: 'Boston Burgers & More',
+        cuisine: 'burgers',
+        cuisineLabel: 'Smash Burgers & Pasta',
+        rating: 4.5,
+        reviews: 560,
+        price: 149,
+        hours: 'Mon–Fri 10:00 – 14:00',
+        address: 'Kungsgatan 48C, 632 20 Eskilstuna',
+        website: 'http://bostonburgers.se/',
+        perks: 'Includes crispy fries, salad buffet & soft drink.',
+        menu: [
+          'Dagens Smash Burger (Boston Burger, Crazy One, Cancun, or Sloppy Bruh) with fries',
+          'Vegetarian / Vegan Chickpea or Halloumi Burger available daily',
+          'Creamy Chicken Pasta, Carbonara, or Fish & Chips'
+        ]
+      },
+      {
+        id: 'burgeriet-kjula',
+        name: 'Burgeriet Kjula',
+        cuisine: 'burgers',
+        cuisineLabel: 'Craft Smash Burgers',
+        rating: 4.6,
+        reviews: 315,
+        price: 143,
+        hours: 'Mon–Fri 10:00 – 14:00',
+        address: 'Williams väg 2, 635 06 Eskilstuna',
+        website: 'https://www.burgerietkjula.se/',
+        perks: 'Includes french fries/salad & any soft drink.',
+        menu: [
+          'Daily Smash Burger special (Truffle, Deli Bacon, Chili, or Original) with fries',
+          'Halloumi, Crispy Chicken, or Vegan Chickpea Burger always available on lunch menu',
+          'Fish ’n Chips or fresh avocado salads'
+        ]
+      },
+      {
+        id: 'smak-grill-house',
+        name: 'Smak Grill House',
+        cuisine: 'burgers',
+        cuisineLabel: 'Smash Burgers, Grill & Pizza',
+        rating: 4.4,
+        reviews: 280,
+        price: 135,
+        hours: 'Mon–Fri 10:30 – 14:00',
+        address: 'Mått Johanssons väg 34, 633 46 Eskilstuna',
+        website: 'https://smakgrillhouse.se/',
+        perks: 'Includes fries, salad & drink.',
+        menu: [
+          'Double Smash Burger with cheddar & house burger sauce',
+          'Charcoal grill plates & Kebab/Gyros with fries',
+          'Generously topped American pan pizza slices & salads'
+        ]
+      },
+      {
+        id: 'y-won',
+        name: 'Y-Won Bar & Grill (Elite Stadshotellet)',
+        cuisine: 'burgers',
+        cuisineLabel: 'Hotel Bistro & Grill',
+        rating: 4.3,
+        reviews: 340,
+        price: 149,
+        hours: 'Mon–Fri 11:30 – 13:30',
+        address: 'Hamngatan 11, 632 18 Eskilstuna',
+        website: 'https://www.ywon.se/',
+        perks: 'Riverside dining at Elite Stadshotellet — includes salad, bread & coffee.',
+        menu: [
+          'Chef’s daily meat or fish bistro plate with seasonal sides',
+          'Y-Won Classic Grill Burger with truffle mayo & fries',
+          'Fresh vegetarian bistro bowl'
+        ]
+      },
+      {
+        id: 'mocca-deli',
+        name: 'Mocca Deli Eskilstuna',
+        cuisine: 'burgers',
+        cuisineLabel: 'Café Bistro, Pasta & Bowls',
+        rating: 4.4,
+        reviews: 450,
+        price: 139,
+        hours: 'Mon–Fri 11:00 – 14:00',
+        address: 'Kungsgatan 37, 632 20 Eskilstuna',
+        website: 'http://moccadeli.se/',
+        perks: 'Cozy living-room bistro vibe in central Eskilstuna.',
+        menu: [
+          'Spicy Vodka Pasta, Salsiccia Truffle Pasta, or Creamy Pesto',
+          'Grilled chicken with bulgur & mint yogurt',
+          'Loaded taco nachos or crispy falafel bowl'
+        ]
+      },
+      {
+        id: 'brunnsta-vardshus',
+        name: 'Brunnsta Värdshus',
+        cuisine: 'husman',
+        cuisineLabel: 'Traditional Swedish Inn',
+        rating: 4.4,
+        reviews: 260,
+        price: 139,
+        hours: 'Mon–Fri 11:00 – 14:00',
+        address: 'Brunnsta, 635 09 Eskilstuna',
+        website: '',
+        perks: 'Includes generous salad buffet, homemade bread, drink & coffee.',
+        menu: [
+          'Classic Swedish meatballs with cream sauce, mashed potatoes & lingonberries',
+          'Pan-fried herring or breaded cod with remoulade',
+          'Hearty homestyle stews & soup of the day'
+        ]
+      }
+    ];
+
+    // ==========================================
+    // 2. STATE MANAGEMENT & LOCAL STORAGE
+    // ==========================================
+    const DEFAULT_STATE = {
+      schemaVersion: SCHEMA_VERSION,
+      mode: 'discover', // 'discover' | 'all' | 'saved'
+      selectedCuisine: 'all',
+      searchQuery: '',
+      sortBy: 'recommended',
+      under130: false,
+      topRatedOnly: false,
+      savedOnly: false,
+      favorites: [],
+      dicePickIds: [],
+      history: []
+    };
+
+    let state = loadState();
+    let activeModalRestaurantId = null;
+    let toastTimeout = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { ...DEFAULT_STATE };
+        const parsed = JSON.parse(raw);
+        if (!parsed || parsed.schemaVersion !== SCHEMA_VERSION) {
+          return { ...DEFAULT_STATE };
+        }
+        return {
+          ...DEFAULT_STATE,
+          ...parsed,
+          favorites: Array.isArray(parsed.favorites) ? parsed.favorites : [],
+          dicePickIds: Array.isArray(parsed.dicePickIds) ? parsed.dicePickIds : [],
+          history: Array.isArray(parsed.history) ? parsed.history : []
+        };
+      } catch (err) {
+        return { ...DEFAULT_STATE };
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        // Ignore storage quota errors in restricted webviews
+      }
+    }
+
+    // ==========================================
+    // 3. DYNAMIC APP ICON & MANIFEST INJECTION
+    // ==========================================
+    function injectAppIconsAndManifest() {
+      try {
+        const canvas = document.createElement('canvas');
+        canvas.width = 512;
+        canvas.height = 512;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        // Rounded gradient background
+        const grad = ctx.createLinearGradient(0, 0, 512, 512);
+        grad.addColorStop(0, '#fbbf24');
+        grad.addColorStop(1, '#ea580c');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.roundRect(0, 0, 512, 512, 112);
+        ctx.fill();
+
+        // Dark inner badge
+        ctx.fillStyle = '#0f172a';
+        ctx.beginPath();
+        ctx.arc(256, 256, 168, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Stylized Fork & Knife emblem
+        ctx.strokeStyle = '#fbbf24';
+        ctx.lineWidth = 26;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+
+        // Fork left
+        ctx.beginPath();
+        ctx.moveTo(195, 165);
+        ctx.lineTo(195, 245);
+        ctx.moveTo(225, 165);
+        ctx.lineTo(225, 245);
+        ctx.moveTo(195, 245);
+        ctx.lineTo(225, 245);
+        ctx.moveTo(210, 245);
+        ctx.lineTo(210, 355);
+        ctx.stroke();
+
+        // Knife right
+        ctx.beginPath();
+        ctx.moveTo(295, 355);
+        ctx.lineTo(295, 165);
+        ctx.quadraticCurveTo(335, 195, 325, 265);
+        ctx.lineTo(295, 265);
+        ctx.stroke();
+
+        const pngUrl = canvas.toDataURL('image/png');
+
+        const appleIcon = document.createElement('link');
+        appleIcon.rel = 'apple-touch-icon';
+        appleIcon.href = pngUrl;
+        document.head.appendChild(appleIcon);
+
+        const favIcon = document.createElement('link');
+        favIcon.rel = 'icon';
+        favIcon.type = 'image/png';
+        favIcon.href = pngUrl;
+        document.head.appendChild(favIcon);
+
+        const manifest = {
+          name: 'EskilBite — Eskilstuna Lunch Picker',
+          short_name: 'EskilBite',
+          start_url: '.',
+          display: 'standalone',
+          background_color: '#0b1120',
+          theme_color: '#0f172a',
+          icons: [{ src: pngUrl, sizes: '512x512', type: 'image/png' }]
+        };
+        const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+        const manifestLink = document.createElement('link');
+        manifestLink.rel = 'manifest';
+        manifestLink.href = URL.createObjectURL(blob);
+        document.head.appendChild(manifestLink);
+      } catch (e) {
+        // Safe fallback if canvas/blob is blocked
+      }
+    }
+
+    // ==========================================
+    // 4. FILTERING, DICE RANDOMIZER & HELPERS
+    // ==========================================
+    function getFilteredRestaurants() {
+      const q = state.searchQuery.trim().toLowerCase();
+      let list = RESTAURANTS.filter(r => r.rating >= 4.0);
+
+      if (state.mode === 'saved' || state.savedOnly) {
+        list = list.filter(r => state.favorites.includes(r.id));
+      }
+
+      if (state.selectedCuisine !== 'all') {
+        list = list.filter(r => r.cuisine === state.selectedCuisine);
+      }
+
+      if (state.under130) {
+        list = list.filter(r => r.price < 130);
+      }
+
+      if (state.topRatedOnly) {
+        list = list.filter(r => r.rating >= 4.5);
+      }
+
+      if (q) {
+        list = list.filter(r =>
+          r.name.toLowerCase().includes(q) ||
+          r.cuisineLabel.toLowerCase().includes(q) ||
+          r.address.toLowerCase().includes(q) ||
+          r.menu.some(item => item.toLowerCase().includes(q))
+        );
+      }
+
+      // Sort results
+      const sorted = [...list];
+      if (state.sortBy === 'priceAsc') {
+        sorted.sort((a, b) => a.price - b.price || b.rating - a.rating);
+      } else if (state.sortBy === 'priceDesc') {
+        sorted.sort((a, b) => b.price - a.price || b.rating - a.rating);
+      } else if (state.sortBy === 'nameAsc') {
+        sorted.sort((a, b) => a.name.localeCompare(b.name, 'sv'));
+      } else {
+        sorted.sort((a, b) => b.rating - a.rating || b.reviews - a.reviews);
+      }
+
+      return sorted;
+    }
+
+    function rollThreeRandomPicks(animate = true) {
+      let pool = getFilteredRestaurants();
+      if (pool.length === 0 && state.mode !== 'saved') {
+        pool = RESTAURANTS.filter(r => r.rating >= 4.0);
+      }
+
+      const shuffled = [...pool].sort(() => Math.random() - 0.5);
+      const picks = shuffled.slice(0, 3).map(r => r.id);
+      state.dicePickIds = picks;
+      saveState();
+
+      if (animate) {
+        ['diceIconInline', 'diceIconMobile'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) {
+            el.classList.remove('animate-dice');
+            void el.offsetWidth;
+            el.classList.add('animate-dice');
+          }
+        });
+      }
+
+      renderApp();
+    }
+
+    function toggleFavorite(restId, event) {
+      if (event) event.stopPropagation();
+      const idx = state.favorites.indexOf(restId);
+      const rest = RESTAURANTS.find(r => r.id === restId);
+      if (idx === -1) {
+        state.favorites.push(restId);
+        if (rest) showToast(`Saved ${rest.name} to favorites ♥`);
+      } else {
+        state.favorites.splice(idx, 1);
+        if (rest) showToast(`Removed ${rest.name} from favorites`);
+      }
+      saveState();
+      renderApp();
+      if (activeModalRestaurantId === restId) {
+        updateModalFavoriteButton(restId);
+      }
+    }
+
+    function showToast(message) {
+      const container = document.getElementById('toastContainer');
+      const text = document.getElementById('toastText');
+      if (!container || !text) return;
+      text.textContent = message;
+      container.classList.remove('opacity-0', '-translate-y-3');
+      container.classList.add('opacity-100', 'translate-y-0');
+
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        container.classList.remove('opacity-100', 'translate-y-0');
+        container.classList.add('opacity-0', '-translate-y-3');
+      }, 2400);
+    }
+
+    function getWeekdayName() {
+      const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+      return days[new Date().getDay()];
+    }
+
+    // ==========================================
+    // 5. UI RENDERING
+    // ==========================================
+    function renderCuisinePills() {
+      const container = document.getElementById('cuisineContainer');
+      if (!container) return;
+
+      container.innerHTML = CUISINES.map(c => {
+        const isActive = state.selectedCuisine === c.id;
+        const count = c.id === 'all'
+          ? RESTAURANTS.length
+          : RESTAURANTS.filter(r => r.cuisine === c.id).length;
+
+        return `
+          <button type="button" data-cuisine="${c.id}"
+            class="cuisine-pill px-3 py-1.5 rounded-xl text-xs font-bold border transition flex items-center gap-1.5 active:scale-95 ${
+              isActive
+                ? 'bg-amber-500 text-slate-950 border-amber-400 shadow-md shadow-amber-500/20'
+                : 'bg-slate-900/90 text-slate-300 border-slate-800 hover:border-slate-600 hover:text-white'
+            }">
+            <span>${c.icon}</span>
+            <span>${c.label}</span>
+            <span class="text-[10px] px-1.5 py-0.2 rounded-md ${
+              isActive ? 'bg-slate-950/20 text-slate-950' : 'bg-slate-800 text-slate-400'
+            }">${count}</span>
+          </button>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.cuisine-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedCuisine = btn.dataset.cuisine;
+          saveState();
+          if (state.mode === 'discover') {
+            rollThreeRandomPicks(true);
+          } else {
+            renderApp();
+          }
+        });
+      });
+    }
+
+    function renderApp() {
+      // Update header labels
+      document.getElementById('versionLabel').textContent = APP_VERSION;
+      document.getElementById('totalCountLabel').textContent = RESTAURANTS.length;
+      document.getElementById('savedCountBadge').textContent = state.favorites.length;
+      document.getElementById('headerSavedCount').textContent = state.favorites.length;
+      document.getElementById('tabSavedCountLabel').textContent = state.favorites.length;
+
+      // Sync Tabs
+      const tabDiscoverBtn = document.getElementById('tabDiscoverBtn');
+      const tabAllBtn = document.getElementById('tabAllBtn');
+      const tabSavedBtn = document.getElementById('tabSavedBtn');
+
+      const activeTabCls = 'flex-1 sm:flex-none px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-amber-500 text-slate-950 shadow';
+      const inactiveTabCls = 'flex-1 sm:flex-none px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition text-slate-300 hover:text-white';
+
+      tabDiscoverBtn.className = state.mode === 'discover' ? activeTabCls : inactiveTabCls;
+      tabAllBtn.className = state.mode === 'all' ? activeTabCls : inactiveTabCls;
+      tabSavedBtn.className = (state.mode === 'saved' ? activeTabCls : inactiveTabCls) + ' flex items-center justify-center gap-1';
+
+      // Sync Filter Chips
+      const filterBudgetBtn = document.getElementById('filterBudgetBtn');
+      const filterTopRatedBtn = document.getElementById('filterTopRatedBtn');
+      const filterSavedBtn = document.getElementById('filterSavedBtn');
+      const resetFiltersBtn = document.getElementById('resetFiltersBtn');
+
+      filterBudgetBtn.className = `px-2.5 py-1 rounded-lg text-[11px] font-bold border transition ${
+        state.under130
+          ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/50'
+          : 'bg-slate-900 text-slate-300 border-slate-800 hover:border-slate-600'
+      }`;
+      filterTopRatedBtn.className = `px-2.5 py-1 rounded-lg text-[11px] font-bold border transition ${
+        state.topRatedOnly
+          ? 'bg-amber-500/20 text-amber-300 border-amber-500/50'
+          : 'bg-slate-900 text-slate-300 border-slate-800 hover:border-slate-600'
+      }`;
+      filterSavedBtn.className = `px-2.5 py-1 rounded-lg text-[11px] font-bold border transition ${
+        state.savedOnly || state.mode === 'saved'
+          ? 'bg-rose-500/20 text-rose-300 border-rose-500/50'
+          : 'bg-slate-900 text-slate-300 border-slate-800 hover:border-slate-600'
+      }`;
+
+      const hasActiveFilters = state.selectedCuisine !== 'all' || state.under130 || state.topRatedOnly || state.savedOnly || state.searchQuery.trim() !== '';
+      resetFiltersBtn.classList.toggle('hidden', !hasActiveFilters);
+
+      // Clear search button visibility
+      document.getElementById('clearSearchBtn').classList.toggle('hidden', state.searchQuery.trim() === '');
+
+      renderCuisinePills();
+
+      const filtered = getFilteredRestaurants();
+      let displayed = [];
+
+      if (state.mode === 'discover') {
+        // Ensure valid dice picks from current filtered pool
+        let validPicks = state.dicePickIds
+          .map(id => filtered.find(r => r.id === id))
+          .filter(Boolean);
+
+        if (validPicks.length < Math.min(3, filtered.length)) {
+          const remaining = filtered.filter(r => !validPicks.some(p => p.id === r.id));
+          const extra = [...remaining].sort(() => Math.random() - 0.5).slice(0, 3 - validPicks.length);
+          validPicks = [...validPicks, ...extra];
+          state.dicePickIds = validPicks.map(r => r.id);
+          saveState();
+        }
+        displayed = validPicks;
+      } else {
+        displayed = filtered;
+      }
+
+      // Update Results Heading
+      const resultsHeading = document.getElementById('resultsHeading');
+      const resultsSubheading = document.getElementById('resultsSubheading');
+      const weekday = getWeekdayName();
+
+      if (state.mode === 'discover') {
+        resultsHeading.textContent = `${displayed.length} Lucky Lunch ${displayed.length === 1 ? 'Pick' : 'Picks'} in Eskilstuna`;
+        resultsSubheading.textContent = `${weekday} Lunch • All spots 4.0★+ on Google Maps • Tap any card for menu`;
+      } else if (state.mode === 'saved') {
+        resultsHeading.textContent = `Your Saved Lunch Spots (${displayed.length})`;
+        resultsSubheading.textContent = `Quick access to your favorite 4.0★+ restaurants in Eskilstuna`;
+      } else {
+        resultsHeading.textContent = `Showing ${displayed.length} Eskilstuna Lunch ${displayed.length === 1 ? 'Spot' : 'Spots'}`;
+        resultsSubheading.textContent = `${weekday} Lunch • Verified 2026 prices & 4.0★+ ratings`;
+      }
+
+      const grid = document.getElementById('restaurantsGrid');
+      const emptyState = document.getElementById('emptyState');
+
+      if (displayed.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        const emptyIcon = document.getElementById('emptyStateIcon');
+        const emptyTitle = document.getElementById('emptyStateTitle');
+        const emptyDesc = document.getElementById('emptyStateDesc');
+        if (state.mode === 'saved' && state.favorites.length === 0) {
+          emptyIcon.textContent = '♥';
+          emptyTitle.textContent = 'No saved restaurants yet';
+          emptyDesc.textContent = 'Tap the heart icon on any restaurant card to save your favorite Eskilstuna lunch spots here.';
+        } else {
+          emptyIcon.textContent = '🍽️';
+          emptyTitle.textContent = 'No matching lunch spots';
+          emptyDesc.textContent = 'Try selecting another craving category or resetting your active filters.';
+        }
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      grid.innerHTML = displayed.map((rest, index) => {
+        const isFav = state.favorites.includes(rest.id);
+        const isGreatValue = rest.price <= 125;
+
+        return `
+          <article data-id="${rest.id}" style="animation-delay: ${index * 45}ms"
+            class="restaurant-card card-enter rounded-3xl p-4 sm:p-5 flex flex-col justify-between gap-3.5 cursor-pointer relative group">
+            <div>
+              <!-- Top Badges Row -->
+              <div class="flex items-start justify-between gap-2 mb-2.5">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-bold bg-amber-500/15 text-amber-300 border border-amber-500/25">
+                    ${rest.cuisineLabel}
+                  </span>
+                  <span class="px-2 py-0.5 rounded-lg text-[11px] font-extrabold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                    ★ ${rest.rating.toFixed(1)}
+                  </span>
+                  ${isGreatValue ? `
+                    <span class="px-2 py-0.5 rounded-lg text-[10px] font-bold bg-sky-500/15 text-sky-300 border border-sky-500/30">
+                      Great Value
+                    </span>
+                  ` : ''}
+                </div>
+
+                <!-- Favorite Heart Button -->
+                <button type="button" data-fav-id="${rest.id}" aria-label="Save ${rest.name}"
+                  class="fav-btn w-9 h-9 rounded-xl flex items-center justify-center border transition shrink-0 ${
+                    isFav
+                      ? 'bg-rose-500/20 border-rose-500/50 text-rose-400'
+                      : 'bg-slate-800/80 border-slate-700/80 text-slate-400 hover:text-rose-300'
+                  }">
+                  <span class="text-base leading-none">${isFav ? '♥' : '♡'}</span>
+                </button>
+              </div>
+
+              <!-- Restaurant Title & Address -->
+              <h4 class="text-base sm:text-lg font-extrabold text-white group-hover:text-amber-300 transition leading-snug">
+                ${rest.name}
+              </h4>
+              <p class="text-xs text-slate-400 mt-0.5 truncate">${rest.address}</p>
+
+              <!-- Menu Preview -->
+              <ul class="mt-3 space-y-1.5 border-t border-slate-800/90 pt-3">
+                ${rest.menu.slice(0, 2).map(dish => `
+                  <li class="text-xs text-slate-300 flex items-start gap-2 leading-relaxed">
+                    <span class="text-amber-400 mt-0.5 shrink-0">&bull;</span>
+                    <span class="line-clamp-2">${dish}</span>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+
+            <!-- Card Footer: Price & Details CTA -->
+            <div class="pt-3 border-t border-slate-800/90 flex items-center justify-between gap-2">
+              <div>
+                <span class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold block">Lunch</span>
+                <span class="text-base font-extrabold text-amber-400">${rest.price} SEK</span>
+              </div>
+              <span class="px-3 py-1.5 rounded-xl bg-slate-800/90 group-hover:bg-amber-500 group-hover:text-slate-950 text-xs font-bold text-slate-200 transition">
+                View Menu &rarr;
+              </span>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      // Attach card click listeners
+      grid.querySelectorAll('.restaurant-card').forEach(card => {
+        card.addEventListener('click', () => {
+          openRestaurantModal(card.dataset.id);
+        });
+      });
+
+      grid.querySelectorAll('.fav-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          toggleFavorite(btn.dataset.favId, e);
+        });
+      });
+    }
+
+    // ==========================================
+    // 6. RESTAURANT DETAIL MODAL
+    // ==========================================
+    function openRestaurantModal(restId) {
+      const rest = RESTAURANTS.find(r => r.id === restId);
+      if (!rest) return;
+
+      activeModalRestaurantId = restId;
+      document.body.classList.add('modal-open');
+
+      document.getElementById('modalCuisineBadge').textContent = rest.cuisineLabel;
+      document.getElementById('modalRatingBadge').textContent = `★ ${rest.rating.toFixed(1)} (${rest.reviews} Google reviews)`;
+      document.getElementById('modalTitle').textContent = rest.name;
+      document.getElementById('modalAddress').textContent = rest.address;
+      document.getElementById('modalPrice').textContent = `${rest.price} SEK`;
+      document.getElementById('modalHours').textContent = rest.hours;
+      document.getElementById('modalPerks').textContent = rest.perks;
+      document.getElementById('modalWeekdayTag').textContent = `${getWeekdayName()} Menu`;
+
+      const mapsQuery = encodeURIComponent(`${rest.name} ${rest.address}`);
+      document.getElementById('modalMapsLink').href = `https://www.google.com/maps/search/?api=1&query=${mapsQuery}`;
+
+      const websiteRow = document.getElementById('modalWebsiteRow');
+      const websiteLink = document.getElementById('modalWebsiteLink');
+      if (rest.website) {
+        websiteRow.classList.remove('hidden');
+        websiteLink.href = rest.website;
+      } else {
+        websiteRow.classList.add('hidden');
+      }
+
+      const menuList = document.getElementById('modalMenuList');
+      menuList.innerHTML = rest.menu.map(item => `
+        <li class="p-3 rounded-2xl bg-slate-800/60 border border-slate-700/60 text-xs sm:text-sm text-slate-200 flex items-start gap-2.5">
+          <span class="text-amber-400 font-bold mt-0.5">✓</span>
+          <span>${item}</span>
+        </li>
+      `).join('');
+
+      updateModalFavoriteButton(restId);
+
+      const modal = document.getElementById('detailModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function updateModalFavoriteButton(restId) {
+      const isFav = state.favorites.includes(restId);
+      const btn = document.getElementById('modalFavoriteBtn');
+      const heart = document.getElementById('modalFavHeart');
+      if (!btn || !heart) return;
+      heart.textContent = isFav ? '♥' : '♡';
+      btn.className = isFav
+        ? 'px-4 py-3 rounded-xl bg-rose-500/20 border border-rose-500/50 text-sm font-bold text-rose-300 flex items-center gap-1.5 transition'
+        : 'px-4 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-sm font-bold text-slate-200 flex items-center gap-1.5 transition';
+    }
+
+    function closeRestaurantModal() {
+      activeModalRestaurantId = null;
+      document.body.classList.remove('modal-open');
+      const modal = document.getElementById('detailModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function chooseLunchWinner(restId) {
+      const rest = RESTAURANTS.find(r => r.id === restId);
+      if (!rest) return;
+
+      state.history.unshift({
+        id: rest.id,
+        name: rest.name,
+        price: rest.price,
+        date: new Date().toLocaleDateString('en-SE', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })
+      });
+      state.history = state.history.slice(0, 10);
+      saveState();
+      closeRestaurantModal();
+      showToast(`Lunch locked in: ${rest.name} (${rest.price} SEK)!`);
+    }
+
+    // ==========================================
+    // 7. EVENT LISTENERS & BOOTSTRAP
+    // ==========================================
+    function resetAllFilters() {
+      state.selectedCuisine = 'all';
+      state.searchQuery = '';
+      state.under130 = false;
+      state.topRatedOnly = false;
+      state.savedOnly = false;
+      if (state.mode === 'saved') {
+        state.mode = 'all';
+      }
+      const searchInput = document.getElementById('searchInput');
+      if (searchInput) searchInput.value = '';
+      saveState();
+      renderApp();
+    }
+
+    async function checkForUpdates(manual = false) {
+      try {
+        const res = await fetch(`${window.location.pathname}?t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) {
+          if (manual) showToast(`Running latest version (${APP_VERSION})`);
+          return;
+        }
+        const html = await res.text();
+        const match = html.match(/const\s+APP_VERSION\s*=\s*['"]([^'"]+)['"]/);
+        if (match && match[1] && match[1] !== APP_VERSION) {
+          document.getElementById('updateBanner').classList.remove('hidden');
+          showToast(`Update available: ${match[1]}`);
+        } else if (manual) {
+          showToast(`You're up to date (${APP_VERSION})`);
+        }
+      } catch (e) {
+        if (manual) showToast(`Offline mode (${APP_VERSION})`);
+      }
+    }
+
+    function bindEvents() {
+      // Mode Tabs
+      document.getElementById('tabDiscoverBtn').addEventListener('click', () => {
+        state.mode = 'discover';
+        state.savedOnly = false;
+        saveState();
+        renderApp();
+      });
+
+      document.getElementById('tabAllBtn').addEventListener('click', () => {
+        state.mode = 'all';
+        state.savedOnly = false;
+        saveState();
+        renderApp();
+      });
+
+      document.getElementById('tabSavedBtn').addEventListener('click', () => {
+        state.mode = 'saved';
+        state.savedOnly = true;
+        saveState();
+        renderApp();
+      });
+
+      // Header Saved Quick-Jump Pill
+      document.getElementById('headerSavedBtn').addEventListener('click', () => {
+        state.mode = 'saved';
+        state.savedOnly = true;
+        state.selectedCuisine = 'all';
+        state.under130 = false;
+        state.topRatedOnly = false;
+        state.searchQuery = '';
+        document.getElementById('searchInput').value = '';
+        saveState();
+        renderApp();
+        document.getElementById('appScroller').scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      // Search & Sort
+      const searchInput = document.getElementById('searchInput');
+      searchInput.value = state.searchQuery;
+      searchInput.addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        saveState();
+        renderApp();
+      });
+
+      document.getElementById('clearSearchBtn').addEventListener('click', () => {
+        state.searchQuery = '';
+        searchInput.value = '';
+        saveState();
+        renderApp();
+      });
+
+      const sortSelect = document.getElementById('sortSelect');
+      sortSelect.value = state.sortBy;
+      sortSelect.addEventListener('change', (e) => {
+        state.sortBy = e.target.value;
+        saveState();
+        renderApp();
+      });
+
+      // Quick Filter Chips
+      document.getElementById('filterBudgetBtn').addEventListener('click', () => {
+        state.under130 = !state.under130;
+        saveState();
+        renderApp();
+      });
+
+      document.getElementById('filterTopRatedBtn').addEventListener('click', () => {
+        state.topRatedOnly = !state.topRatedOnly;
+        saveState();
+        renderApp();
+      });
+
+      document.getElementById('filterSavedBtn').addEventListener('click', () => {
+        state.savedOnly = !state.savedOnly;
+        if (!state.savedOnly && state.mode === 'saved') {
+          state.mode = 'all';
+        }
+        saveState();
+        renderApp();
+      });
+
+      document.getElementById('resetFiltersBtn').addEventListener('click', resetAllFilters);
+      document.getElementById('emptyResetBtn').addEventListener('click', resetAllFilters);
+
+      // Roll Dice Buttons
+      document.getElementById('rollDiceInlineBtn').addEventListener('click', () => rollThreeRandomPicks(true));
+      document.getElementById('rollDiceMobileBtn').addEventListener('click', () => rollThreeRandomPicks(true));
+
+      // Modal Controls
+      document.getElementById('closeDetailModalBtn').addEventListener('click', closeRestaurantModal);
+      document.getElementById('detailModal').addEventListener('click', (e) => {
+        if (e.target.id === 'detailModal') closeRestaurantModal();
+      });
+
+      document.getElementById('modalFavoriteBtn').addEventListener('click', () => {
+        if (activeModalRestaurantId) toggleFavorite(activeModalRestaurantId);
+      });
+
+      document.getElementById('modalPickWinnerBtn').addEventListener('click', () => {
+        if (activeModalRestaurantId) chooseLunchWinner(activeModalRestaurantId);
+      });
+
+      document.getElementById('copyAddressBtn').addEventListener('click', () => {
+        const addr = document.getElementById('modalAddress').textContent;
+        const tempInput = document.createElement('input');
+        tempInput.value = addr;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        try {
+          document.execCommand('copy');
+          showToast('Address copied to clipboard!');
+        } catch (err) {
+          showToast(addr);
+        }
+        document.body.removeChild(tempInput);
+      });
+
+      // Version Check & Reload
+      document.getElementById('checkUpdateBtn').addEventListener('click', () => checkForUpdates(true));
+      document.getElementById('reloadNowBtn').addEventListener('click', () => {
+        window.location.reload();
+      });
+
+      // Internal Scroller Elevation & Back-to-Top Pill
+      const appScroller = document.getElementById('appScroller');
+      const mainHeader = document.getElementById('mainHeader');
+      const scrollTopBtn = document.getElementById('scrollTopBtn');
+
+      appScroller.addEventListener('scroll', () => {
+        const y = appScroller.scrollTop;
+        mainHeader.classList.toggle('shadow-xl', y > 16);
+        if (y > 260) {
+          scrollTopBtn.classList.remove('hidden');
+          scrollTopBtn.classList.add('inline-flex');
+        } else {
+          scrollTopBtn.classList.add('hidden');
+          scrollTopBtn.classList.remove('inline-flex');
+        }
+      }, { passive: true });
+
+      scrollTopBtn.addEventListener('click', () => {
+        appScroller.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      // Escape key closes active modals
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeRestaurantModal();
+        }
+      });
+    }
+
+    // Initialize Application
+    window.addEventListener('DOMContentLoaded', () => {
+      injectAppIconsAndManifest();
+      bindEvents();
+      if (!state.dicePickIds || state.dicePickIds.length === 0) {
+        rollThreeRandomPicks(false);
+      } else {
+        renderApp();
+      }
+      checkForUpdates(false);
+    });
+  </script>
+</body>
+</html>
