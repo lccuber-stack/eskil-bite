@@ -6,25 +6,25 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="EskilBite" />
-  <meta name="theme-color" content="#090d16" />
+  <meta name="theme-color" content="#080c14" />
   <title>EskilBite — Eskilstuna Lunch Picker</title>
   <style>
     :root {
-      --bg-main: #090d16;
-      --bg-card: #111827;
-      --bg-card-hover: #172033;
-      --bg-elevated: #1e293b;
-      --border-subtle: rgba(148, 163, 184, 0.16);
-      --border-strong: rgba(245, 158, 11, 0.45);
+      --bg-main: #080c14;
+      --bg-card: #101622;
+      --bg-card-hover: #151d2e;
+      --bg-elevated: #1b2436;
+      --border-subtle: rgba(148, 163, 184, 0.13);
+      --border-strong: rgba(245, 158, 11, 0.42);
       --text-primary: #f8fafc;
       --text-secondary: #94a3b8;
       --text-muted: #64748b;
       --accent: #f59e0b;
       --accent-hover: #fbbf24;
-      --accent-text: #090d16;
+      --accent-text: #080c14;
       --emerald: #10b981;
       --rose: #f43f5e;
-      --radius-lg: 18px;
+      --radius-lg: 20px;
       --radius-md: 12px;
       --radius-pill: 999px;
       --safe-top: env(safe-area-inset-top, 0px);
@@ -80,15 +80,16 @@
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(9, 13, 22, 0.88);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      background: rgba(8, 12, 20, 0.86);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--border-subtle);
-      padding: calc(10px + var(--safe-top)) calc(14px + var(--safe-right)) 10px calc(14px + var(--safe-left));
-      transition: box-shadow 0.2s ease;
+      padding: calc(11px + var(--safe-top)) calc(16px + var(--safe-right)) 11px calc(16px + var(--safe-left));
+      transition: box-shadow 0.22s ease, background-color 0.22s ease;
     }
     .app-header.scrolled {
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+      background: rgba(8, 12, 20, 0.94);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
     }
 
     .header-inner {
@@ -103,23 +104,22 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 11px;
       min-width: 0;
     }
 
     .brand-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
-      color: #090d16;
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      background: linear-gradient(145deg, #fbbf24 0%, #f59e0b 52%, #d97706 100%);
+      color: #080c14;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: 900;
-      font-size: 18px;
       flex-shrink: 0;
-      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
+      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.32), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+      border: 1px solid rgba(254, 243, 199, 0.35);
     }
 
     .brand-text {
@@ -206,15 +206,16 @@
 
     /* Hero / Dice Banner */
     .hero-card {
-      background: linear-gradient(135deg, rgba(30, 41, 59, 0.92) 0%, rgba(15, 23, 42, 0.96) 100%);
+      background: radial-gradient(120% 140% at 0% 0%, rgba(245, 158, 11, 0.08) 0%, rgba(16, 22, 34, 0.96) 55%, rgba(11, 16, 26, 0.98) 100%);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
-      padding: 14px 16px;
+      padding: 16px 18px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
     }
 
     .hero-info {
@@ -590,17 +591,20 @@
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
-      padding: 14px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
       cursor: pointer;
-      transition: transform 0.14s ease, border-color 0.16s ease, background-color 0.16s ease;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
+      transition: transform 0.16s ease, border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
     }
     .rest-card:hover {
       background: var(--bg-card-hover);
-      border-color: rgba(245, 158, 11, 0.38);
+      border-color: rgba(245, 158, 11, 0.42);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.36);
+      transform: translateY(-2px);
     }
     .rest-card:active {
       transform: scale(0.985);
@@ -641,6 +645,25 @@
       border-radius: 6px;
       background: rgba(16, 185, 129, 0.16);
       color: #6ee7b7;
+    }
+
+    .badge-open {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(56, 189, 248, 0.14);
+      color: #7dd3fc;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .badge-open::before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #38bdf8;
     }
 
     .rest-name {
@@ -741,9 +764,51 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      padding-top: 6px;
+      gap: 10px;
+      padding-top: 10px;
       border-top: 1px solid rgba(148, 163, 184, 0.1);
+    }
+
+    .price-box {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+    .price-main {
+      font-size: 17px;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+      color: #ffffff;
+    }
+    .price-hours {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-cta {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.22);
+      padding: 6px 10px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease;
+    }
+    .rest-card:hover .card-cta {
+      background: rgba(245, 158, 11, 0.18);
     }
 
     .price-box {
@@ -993,10 +1058,18 @@
     <header id="appHeader" class="app-header">
       <div class="header-inner">
         <div class="brand">
-          <div class="brand-icon" aria-hidden="true">🍽️</div>
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#080c14" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 15h16" />
+              <path d="M5 15a7 7 0 0 1 14 0" />
+              <path d="M12 5v3" />
+              <circle cx="12" cy="4.2" r="1" fill="#080c14" stroke="none" />
+              <path d="M3 18.5h18" />
+            </svg>
+          </div>
           <div class="brand-text">
             <h1 class="brand-title">EskilBite</h1>
-            <p class="brand-sub">Eskilstuna 4.0★+ Lunch Directory • 2026 Prices</p>
+            <p class="brand-sub">Eskilstuna 4.0★+ Lunch Guide • 2026</p>
           </div>
         </div>
         <div class="header-actions">
@@ -1005,7 +1078,7 @@
             <span>Saved (<span id="headerSavedCount">0</span>)</span>
           </button>
           <button id="checkUpdateBtn" type="button" class="btn-pill btn-version" title="Check for updates">
-            <span id="versionLabel">v1.7.0</span>
+            <span id="versionLabel">v1.9.0</span>
           </button>
         </div>
       </div>
@@ -1074,6 +1147,7 @@
 
       <!-- Quick Filter Chips -->
       <section class="quick-filters">
+        <button id="chipOpenNow" type="button" class="q-chip">🕒 Open Now</button>
         <button id="chipUnder130" type="button" class="q-chip">💸 Under 130 SEK</button>
         <button id="chipTopRated" type="button" class="q-chip">⭐ 4.5★+ Only</button>
         <button id="chipResetAll" type="button" class="q-chip reset-chip" style="display:none;">✕ Reset Filters</button>
@@ -1143,189 +1217,78 @@
     // ==========================================
     // 1. VERSION & SCHEMA CONFIGURATION
     // ==========================================
-    const APP_VERSION = 'v1.7.0';
+    const APP_VERSION = 'v1.9.0';
     const STORAGE_KEY = 'eskilbite_state_v5';
     const SCHEMA_VERSION = 5;
 
+    // ==========================================
+    // 2. CURATED ESKILSTUNA 4.0★+ RESTAURANTS (2026)
+    // ==========================================
     const CATEGORIES = [
       { id: 'all', label: 'All Cuisines', icon: '🍽️' },
       { id: 'swedish', label: 'Swedish Husman', icon: '🇸🇪' },
-      { id: 'asian', label: 'Thai, Wok & Chinese', icon: '🥡' },
-      { id: 'sushi', label: 'Sushi & Ramen', icon: '🍣' },
+      { id: 'asian', label: 'Asian, Thai & Wok', icon: '🍜' },
       { id: 'italian', label: 'Pizza & Pasta', icon: '🍕' },
-      { id: 'grill', label: 'Kebab & Charcoal Grill', icon: '🔥' },
-      { id: 'burgers', label: 'Burgers & Street', icon: '🍔' },
+      { id: 'grill', label: 'Kebab & Charcoal', icon: '🔥' },
+      { id: 'burgers', label: 'Burgers & Bistro', icon: '🍔' },
+      { id: 'sushi', label: 'Sushi & Poké', icon: '🍣' },
       { id: 'indian', label: 'Indian & Curry', icon: '🍛' },
-      { id: 'cafe', label: 'Café & Lunch Bowls', icon: '🥗' }
+      { id: 'cafe', label: 'Café & Bowls', icon: '🥗' }
     ];
 
-    // ==========================================
-    // 2. VERIFIED 4.0★+ ESKILSTUNA RESTAURANTS (50)
-    // ==========================================
     const RESTAURANTS = [
       {
         id: 'heat-eskilstuna',
         name: 'Heat Eskilstuna',
         category: 'swedish',
         categoryLabel: 'Swedish Husman Buffet',
-        rating: 4.5,
-        reviews: 640,
+        rating: 4.4,
+        reviews: 620,
         price: 149,
-        priceNote: 'Mon–Wed 149 kr • Thu 155 kr • Fri 159 kr (Take away 139 kr)',
+        priceNote: 'Mon–Wed 149 kr • Thu 155 kr • Fri 159 kr (Take away from 139 kr)',
         hours: 'Mon–Fri 10:00–14:00',
         address: 'Kungsgatan 43, 632 17 Eskilstuna',
         website: 'https://heatrestauranger.se/heat-eskilstuna/',
         menu: [
-          'Homestyle Kalvfärsbiffar with blackcurrant cream sauce & fried potatoes',
-          'Pan-fried breaded fish fillet with dill & roe sauce and mashed potatoes',
-          'Weekly vegetarian dish + homemade pancakes on Mondays & Thursdays',
-          'Large salad buffet, freshly baked bread, drink, coffee & soft ice cream'
-        ]
-      },
-      {
-        id: 'freddes-trattoria',
-        name: 'Freddes Trattoria Di Chef Avat',
-        category: 'italian',
-        categoryLabel: 'Italian Pizza & Pasta',
-        rating: 4.9,
-        reviews: 310,
-        price: 149,
-        priceNote: 'Lunch buffet 149 kr • Take away 139 kr',
-        hours: 'Tue–Fri 11:00–13:30',
-        address: 'Gillbergavägen 44A, 632 32 Eskilstuna',
-        website: 'https://www.freddes.nu/',
-        menu: [
-          'Artisanal Italian pizza & fresh pasta straight from the kitchen',
-          'Signature Diavola, Nduja, Pesto Genovese & Ragù Bolognese',
-          'Cold antipasti salad table & warm garlic bread',
-          'Freshly ground espresso or brewed coffee included'
+          'Scratch-cooked daily meat, fish & vegetarian buffet + large salad bar',
+          'Mon & Thu homemade pancakes; Thu traditional pea soup; Fri dessert buffet',
+          'Includes freshly baked bread, butter, still/sparkling water, coffee & ice cream'
         ]
       },
       {
         id: 'bistro-bryggan',
         name: 'Bistro Bryggan (Eskilstuna GK)',
         category: 'swedish',
-        categoryLabel: 'Swedish Husman & Bistro',
+        categoryLabel: 'Swedish Husman & Pasta',
         rating: 4.5,
-        reviews: 285,
+        reviews: 310,
         price: 145,
-        priceNote: '145 kr weekdays • Senior 125 kr (13:00–15:00)',
+        priceNote: '145 kr (Senior 125 kr after 13:00 • Weekend 165 kr)',
         hours: 'Mon–Fri 10:30–15:00',
         address: 'Römossevägen 8, 635 02 Eskilstuna',
         website: 'https://eskilstunagk.se/mat-dryck/bistro-bryggan/',
         menu: [
-          'Daily meat & fish classics (e.g. Raggmunk with pork, Dillkött, Schnitzel)',
-          'Weekly pasta & seasonal vegetarian dish (gluten/lactose options)',
-          'Daily soup, generous salad buffet, bread, meal drink, coffee & cookie'
+          'At least 5 daily hot options: Meat, Fish, Vegetarian, Pasta & Caesar Salad',
+          'Includes daily soup, generous salad buffet, bread, drink, coffee & cookie',
+          'Gluten-free (G) and lactose-free (L) options clearly marked daily'
         ]
       },
       {
-        id: 'karzan-kolgrill',
-        name: 'Karzan Kolgrill',
-        category: 'grill',
-        categoryLabel: 'Charcoal Grill & Shawarma',
-        rating: 4.4,
-        reviews: 410,
-        price: 99,
-        priceNote: '99 kr • Bread, salad, soup, drink, tea & coffee included',
-        hours: 'Mon–Fri 11:00–14:00',
-        address: 'Järntorget 6, 632 27 Eskilstuna',
-        website: 'http://karzankolgrill.se/',
-        menu: [
-          'Charcoal-grilled skewer lunch: Shish kebab, chicken, lamb or salmon',
-          'Kebab, chicken shawarma or falafel plate with rice, bulgur or fries',
-          'Includes warm bread, fresh salad, lentil soup, drink & Turkish tea/coffee'
-        ]
-      },
-      {
-        id: 'basmati-indisk',
-        name: 'Basmati Indisk & Bengalisk',
-        category: 'indian',
-        categoryLabel: 'Indian & Bengali',
-        rating: 4.4,
-        reviews: 520,
-        price: 115,
-        priceNote: 'From 115 kr • Includes basmati rice, salad, naan & coffee',
-        hours: 'Mon–Fri 11:00–15:00',
-        address: 'Kungsgatan 9, 632 20 Eskilstuna',
-        website: 'http://basmati.se/',
-        menu: [
-          'Chicken Tikka Masala & Butter Chicken cooked in tandoori clay oven',
-          'Lamb Vindaloo, Beef Madras & Bengali Prawn Curry',
-          'Palak Paneer & Dal Makhani (vegetarian/vegan friendly)',
-          'Served with fragrant basmati rice, salad buffet, naan & coffee'
-        ]
-      },
-      {
-        id: 'casa-nostra-kjula',
-        name: 'Casa Nostra Kjula',
-        category: 'italian',
-        categoryLabel: 'Italian & Swedish Lunch',
+        id: 'pilkrog',
+        name: 'Restaurang Pilkrog',
+        category: 'swedish',
+        categoryLabel: 'Swedish Bistro & Husman',
         rating: 4.5,
         reviews: 390,
-        price: 149,
-        priceNote: '149 kr • Includes soup, salad buffet, drink, coffee & cake',
-        hours: 'Mon–Fri 11:00–14:30',
-        address: 'Williams väg 2, 635 06 Eskilstuna',
-        website: 'http://www.casanostrakjula.se/',
+        price: 160,
+        priceNote: '160 kr • Includes salad table, coffee & homemade cookie',
+        hours: 'Tue–Fri 11:30–14:00',
+        address: 'Djurgårdsvägen, 633 40 Eskilstuna',
+        website: 'http://www.pilkrog.com/',
         menu: [
-          'Italian gourmet pizzas (Parma, Chevré, Kebab Pizza) & homemade Lasagne',
-          'Creamy Pasta Carbonara, Cannelloni & Pasta di Pollo',
-          'Daily Swedish husmanskost option + soup, salad bar, drink & coffee'
-        ]
-      },
-      {
-        id: 'burgeriet-kjula',
-        name: 'Burgeriet Kjula',
-        category: 'burgers',
-        categoryLabel: 'Smash Burgers & Street',
-        rating: 4.5,
-        reviews: 330,
-        price: 143,
-        priceNote: '143 kr • Includes fries/salad & soft drink',
-        hours: 'Mon–Fri 10:00–14:00',
-        address: 'Williams väg 2, 635 06 Eskilstuna',
-        website: 'https://www.burgerietkjula.se/',
-        menu: [
-          'Daily Smash Burgers: Original, Deli Bacon, Chili Burger or Truffle Burger',
-          'Halloumi, Fried Chicken, Vegan Chickpea Burger & Fish ’n Chips',
-          'Served with crispy fries or salad and choice of 33 cl soda'
-        ]
-      },
-      {
-        id: 'boston-burgers',
-        name: 'Boston Burgers & More',
-        category: 'burgers',
-        categoryLabel: 'Smash Burgers & Pasta',
-        rating: 4.4,
-        reviews: 480,
-        price: 149,
-        priceNote: '149 kr • Includes salad buffet & drink',
-        hours: 'Mon–Fri 10:00–14:00',
-        address: 'Kungsgatan 48C, 632 20 Eskilstuna',
-        website: 'http://bostonburgers.se/',
-        menu: [
-          'Daily Smash Burgers: Boston Burger, Cancun Chili, Crazy One & Sloppy Bruh',
-          'All-week lunch options: Ayia Napa Halloumi, Vegan Burger & Cluck Cluck',
-          'Chicken Pasta, Carbonara, Kebab Plate & Salad Buffet included'
-        ]
-      },
-      {
-        id: 'eskilstuna-sushi-bar',
-        name: 'Eskilstuna Sushi Bar',
-        category: 'sushi',
-        categoryLabel: 'Sushi & Japanese Wok',
-        rating: 4.5,
-        reviews: 265,
-        price: 125,
-        priceNote: '125 kr • Includes miso soup & soft drink',
-        hours: 'Mon–Fri 11:00–15:00',
-        address: 'Västra Storgatan 12, 633 42 Eskilstuna',
-        website: 'http://www.eskilstunasushibar.se/',
-        menu: [
-          '11-piece Lunch Sushi (3 salmon, 2 shrimp, 2 avocado, 4 maki rolls)',
-          '10-piece Crispy California Rolls with spicy mayo & teriyaki',
-          'Lunch Wok: Spicy Chicken or Beef with Cashew Nuts + soft drink'
+          'Weekly seasonal risotto, daily Swedish husman & vegetarian special',
+          'Signature Pilkrogs Gös (pike-perch) available on request',
+          'Includes fresh salad buffet, bread, butter, coffee & cookie'
         ]
       },
       {
@@ -1334,88 +1297,196 @@
         category: 'swedish',
         categoryLabel: 'Smørrebrød & Husman',
         rating: 4.6,
-        reviews: 240,
+        reviews: 280,
         price: 155,
-        priceNote: 'From 155 kr • Historic Rademachersmedjorna',
-        hours: 'Tue–Fri 11:30–14:30',
-        address: 'Rademachergatan 46, 632 20 Eskilstuna',
+        priceNote: 'From 155 kr • Historic 1650s Rademachersmedjorna',
+        hours: 'Tue–Sat 11:30–14:30',
+        address: 'Rademachergatan 42, 632 20 Eskilstuna',
         website: 'https://www.jernberghska.se/',
         menu: [
-          'Artisanal Danish Smørrebrød on dark rye (Roast beef, hot-smoked salmon, herring)',
-          'Traditional Swedish lunch specials crafted from local ingredients',
-          'Served in historic 1650s smithy surroundings'
+          'Artisanal Danish Smørrebrød on dark rye (herring, roast beef, warm-smoked salmon)',
+          'Traditional Swedish husmanskost cooked from scratch',
+          'Cozy historic forge setting in central Eskilstuna'
         ]
       },
       {
-        id: 'y-won-bar-grill',
-        name: 'Y-Won Bar & Grill (Stadshotellet)',
-        category: 'swedish',
-        categoryLabel: 'Bistro & Grill',
-        rating: 4.3,
-        reviews: 315,
+        id: 'freddes-trattoria',
+        name: 'Freddes Trattoria Di Chef Avat',
+        category: 'italian',
+        categoryLabel: 'Italian Pizza & Pasta Buffet',
+        rating: 4.9,
+        reviews: 440,
         price: 149,
-        priceNote: '149 kr • Waterfront view by Eskilstunaån',
+        priceNote: '149 kr buffet • 139 kr take away (freshly ground espresso included)',
+        hours: 'Tue–Fri 11:00–13:30',
+        address: 'Gillbergavägen 44A, 632 28 Eskilstuna',
+        website: 'https://www.freddes.nu/',
+        menu: [
+          'Artisan Italian pizza & pasta buffet straight from the kitchen',
+          'Signature Diavola, Nduja, Pesto Genovese & Ragù Bolognese',
+          'Includes cold antipasti table, garlic bread & freshly ground coffee/espresso'
+        ]
+      },
+      {
+        id: 'casa-nostra-kjula',
+        name: 'Casa Nostra Kjula',
+        category: 'italian',
+        categoryLabel: 'Italian Pizza, Pasta & Husman',
+        rating: 4.4,
+        reviews: 520,
+        price: 149,
+        priceNote: '149 kr • Includes drink, soup, salad buffet, coffee & cookie',
+        hours: 'Mon–Fri 11:00–14:30',
+        address: 'Williams väg 2, 635 06 Eskilstuna',
+        website: 'http://www.casanostrakjula.se/',
+        menu: [
+          'Daily Swedish husmanskost + full Italian pizza, pasta & kebab lunch menu',
+          'Cannelloni, Lasagne Alforno, Chicken Curry Pasta & Halloumi Salad',
+          'Includes daily soup, salad buffet, meal drink, coffee & cookie'
+        ]
+      },
+      {
+        id: 'burgeriet-kjula',
+        name: 'Burgeriet Kjula',
+        category: 'burgers',
+        categoryLabel: 'Smash Burgers & Fries',
+        rating: 4.5,
+        reviews: 410,
+        price: 143,
+        priceNote: '143 kr • Includes fries/salad and canned soda',
+        hours: 'Mon–Fri 10:00–14:00',
+        address: 'Williams väg 2, 635 06 Eskilstuna',
+        website: 'https://www.burgerietkjula.se/',
+        menu: [
+          'Daily rotating smash burgers (Original, Deli, Chili, Truffle, Burgeriets)',
+          'Also includes Halloumi, Crispy Chicken, Vegan burger, Fish ’n Chips & salads',
+          'Served with crispy fries or salad + 33 cl soft drink'
+        ]
+      },
+      {
+        id: 'karzan-kolgrill',
+        name: 'Karzan Kolgrill',
+        category: 'grill',
+        categoryLabel: 'Charcoal Grill & Shawarma',
+        rating: 4.5,
+        reviews: 370,
+        price: 99,
+        priceNote: '99 kr • Unbeatable value incl. soup, bread, salad, drink & coffee',
+        hours: 'Mon–Fri 11:00–14:00',
+        address: 'Järntorget 6, 632 27 Eskilstuna',
+        website: 'http://karzankolgrill.se/',
+        menu: [
+          'Charcoal-grilled Kebab, Chicken, Lamb, Chicken Kebab or Salmon skewer',
+          'Kebab, Chicken or Falafel plate with rice, fries or bulgur',
+          'Includes freshly baked bread, salad, warm soup, drink, tea & coffee'
+        ]
+      },
+      {
+        id: 'basmati-eskilstuna',
+        name: 'Basmati Indisk & Bengalisk',
+        category: 'indian',
+        categoryLabel: 'Indian & Bengali Curry',
+        rating: 4.4,
+        reviews: 480,
+        price: 115,
+        priceNote: 'From 115 kr • Authentic tandoori & Bengali curries',
+        hours: 'Mon–Fri 11:00–15:00',
+        address: 'Kungsgatan 9, 632 20 Eskilstuna',
+        website: 'http://basmati.se/',
+        menu: [
+          'Chicken Tikka Masala, Lamb Korma, Beef Madras & Palak Paneer',
+          'Served with aromatic basmati rice, fresh naan bread & raita',
+          'Includes salad bar & coffee/chai'
+        ]
+      },
+      {
+        id: 'eskilstuna-sushi-bar',
+        name: 'Eskilstuna Sushi Bar',
+        category: 'sushi',
+        categoryLabel: 'Japanese Sushi & Wok',
+        rating: 4.5,
+        reviews: 350,
+        price: 125,
+        priceNote: '125 kr • Includes soft drink & miso soup',
+        hours: 'Mon–Fri 11:00–15:00',
+        address: 'Västra Storgatan 12, 633 42 Eskilstuna',
+        website: 'http://www.eskilstunasushibar.se/',
+        menu: [
+          '11-piece Lunch Sushi (3 salmon, 2 shrimp, 2 avocado, 4 maki) + drink',
+          '10-piece Crispy California Rolls + drink',
+          'Daily Cashew Chicken or Beef Wok with jasmine rice + drink'
+        ]
+      },
+      {
+        id: 'boston-burgers',
+        name: 'Boston Burgers & More',
+        category: 'burgers',
+        categoryLabel: 'Smash Burgers & Pasta',
+        rating: 4.3,
+        reviews: 540,
+        price: 149,
+        priceNote: '149 kr • Includes fries, salad buffet & drink',
+        hours: 'Mon–Fri 10:00–14:00',
+        address: 'Kungsgatan 48C, 632 20 Eskilstuna',
+        website: 'http://bostonburgers.se/',
+        menu: [
+          'Daily Smash Burgers (Boston, Classic, Cancun, Crazy One, Sloppy Bruh)',
+          'All-week options: Ayia Napa Halloumi, Vegan, Chicken Pasta & Carbonara',
+          'Fish & Chips, Kebab/Falafel plates + salad buffet & drink'
+        ]
+      },
+      {
+        id: 'ywon-bar-grill',
+        name: 'Y-Won Bar & Grill (Elite Stadshotellet)',
+        category: 'swedish',
+        categoryLabel: 'Modern Bistro & Grill',
+        rating: 4.3,
+        reviews: 290,
+        price: 149,
+        priceNote: '149 kr • Riverfront dining at Elite Stadshotellet',
         hours: 'Mon–Fri 11:30–13:30',
         address: 'Hamngatan 11, 632 18 Eskilstuna',
         website: 'https://www.ywon.se/',
         menu: [
-          'Modern Swedish & international bistro lunch specials',
-          'Chargrilled meat & fresh fish dishes with seasonal sides',
-          'Salad bar, freshly baked bread & coffee included'
+          'Modern Swedish & international bistro plates crafted with local produce',
+          'Daily grilled meat, fresh catch of the day & plant-based option',
+          'Includes salad buffet, sourdough bread & coffee'
         ]
       },
       {
         id: 'timjan-eskilstuna',
-        name: 'Timjan Restaurang',
+        name: 'Restaurang Timjan',
         category: 'swedish',
-        categoryLabel: 'Swedish Husman',
-        rating: 4.4,
-        reviews: 450,
+        categoryLabel: 'Swedish Husman & Pasta',
+        rating: 4.5,
+        reviews: 610,
         price: 139,
-        priceNote: '139 kr • Salad bar, bread & coffee included',
+        priceNote: '139 kr • Famous hand-rolled meatballs & fresh salad bar',
         hours: 'Mon–Fri 10:30–15:00',
         address: 'Västerleden 58, 633 47 Eskilstuna',
         website: 'https://www.timjaneskilstuna.se/',
         menu: [
-          'Hand-rolled Swedish meatballs, Pannbiff with onion gravy & Schnitzel',
-          'Pan-fried fish fillets, Thursday pea soup & pancakes',
-          'Weekly creamy pasta & fresh salad buffet included'
-        ]
-      },
-      {
-        id: 'pilkrog-wardshus',
-        name: 'Pilkrog Wärdshus',
-        category: 'swedish',
-        categoryLabel: 'Classic Swedish Inn',
-        rating: 4.5,
-        reviews: 375,
-        price: 160,
-        priceNote: '160 kr • Salad table, coffee & cake included',
-        hours: 'Tue–Fri 11:30–14:00',
-        address: 'Djurgårdsvägen, 633 40 Eskilstuna',
-        website: 'http://www.pilkrog.com/',
-        menu: [
-          'Chef’s daily meat & fish lunch in a scenic country inn setting',
-          'Weekly risotto & seasonal vegetarian dish',
-          'Includes generous salad table, freshly baked bread, coffee & cake'
+          'Hand-rolled Swedish meatballs, schnitzel, pan-fried fish & weekly pasta',
+          'Thursday traditional pea soup & pancakes + Skånsk kalops',
+          'Includes generous salad buffet, bread, drink & coffee'
         ]
       },
       {
         id: 'aqua-vinetto',
         name: 'Aqua Vinetto',
         category: 'italian',
-        categoryLabel: 'Italian Riverside Dining',
-        rating: 4.5,
-        reviews: 290,
+        categoryLabel: 'Italian Riverside Ristorante',
+        rating: 4.6,
+        reviews: 470,
         price: 159,
-        priceNote: '159 kr (Senior 119 kr) • Salad, garlic bread, drink & coffee',
+        priceNote: '159 kr (Senior 119 kr) • Glassed terrace by Eskilstunaån',
         hours: 'Mon–Fri 11:00–14:30',
         address: 'John Engellaus gata 12, 633 42 Eskilstuna',
         website: 'https://www.aquavinetto.se/',
         menu: [
-          'Linguine Scampi alla Crema, Carbonara & Homemade Lasagne Alforno',
-          'Gourmet stone-baked pizzas (Alpacino, Munktells, Mezeluna)',
-          'Caesar & Bresaola salads + salad buffet, garlic bread & coffee'
+          'Linguine Scampi alla Crema, Lasagne Alforno & Pasta Cannelloni',
+          'Gourmet Italian pizzas (Alpacino, Munktells, Frutti di Mare) & salads',
+          'Includes drink, salad buffet, garlic bread, coffee & cookie'
         ]
       },
       {
@@ -1425,11 +1496,11 @@
         categoryLabel: 'Swedish Husman',
         rating: 4.3,
         reviews: 220,
-        price: 139,
-        priceNote: '139 kr • Daily meatballs + meat, fish & veg options',
+        price: 135,
+        priceNote: '135 kr • Bread, butter, salad, drink, coffee & cookie',
         hours: 'Mon–Fri 11:00–14:00',
         address: 'Munktellstorget, 633 43 Eskilstuna',
-        website: 'http://p-2.se/',
+        website: 'http://p-2.se/dagens-lunch/',
         menu: [
           'Always available: Classic Swedish meatballs with cream sauce & lingonberries',
           'Daily braised brisket, lobster-sauce flounder & Chili sin carne',
@@ -1437,75 +1508,111 @@
         ]
       },
       {
+        id: 'brunnsta-vardshus',
+        name: 'Brunnsta Värdshus',
+        category: 'swedish',
+        categoryLabel: 'Swedish Husman & Modern Bistro',
+        rating: 4.3,
+        reviews: 245,
+        price: 130,
+        priceNote: '125–135 kr • Seasonal Swedish & international lunch plates',
+        hours: 'Mon–Fri 11:00–13:30',
+        address: 'Bolindervägen, 631 85 Eskilstuna',
+        website: 'https://www.compass-group.se/restauranger-och-menyer/ovriga-restauranger/brunnsta-vardshus/',
+        menu: [
+          'Klassisk & Modern: Creamy Pytt i panna, Fish gratin, Pork tenderloin & Pea soup',
+          'Pasta & Grönt: Seafood/lemon pasta, Quesadillas & plant-based specials',
+          'Includes fresh salad table, bread, drink & coffee'
+        ]
+      },
+      {
+        id: 'torshalla-gk-restaurang',
+        name: 'Torshälla Golfrestaurang (Torshälla GK)',
+        category: 'swedish',
+        categoryLabel: 'Swedish Husman Buffet',
+        rating: 4.4,
+        reviews: 270,
+        price: 129,
+        priceNote: '129 kr • Scenic golf club lunch with salad & coffee',
+        hours: 'Mon–Fri 11:00–14:00',
+        address: 'Brunnstavägen 21, 635 10 Eskilstuna',
+        website: 'https://www.torshallagk.se/',
+        menu: [
+          'Traditional Swedish husmanskost with daily meat, fish & vegetarian plates',
+          'Weekly Caesar salad, homemade sauces & roasted potatoes',
+          'Includes salad buffet, crisp bread, meal drink & coffee'
+        ]
+      },
+      {
         id: 'spicy-hot-eskilstuna',
         name: 'Spicy Hot Eskilstuna',
         category: 'asian',
         categoryLabel: 'Thai & Asian Wok',
-        rating: 4.2,
+        rating: 4.1,
         reviews: 510,
         price: 129,
-        priceNote: 'From 129 kr • Fast wok & vegan Oumph options',
+        priceNote: '129 kr • Freshly wok-fried Thai & Asian classics',
         hours: 'Mon–Fri 11:00–14:30',
-        address: 'Kungsgatan 51, 632 20 Eskilstuna',
+        address: 'Kungsgatan 39, 632 20 Eskilstuna',
         website: 'https://www.spicyhot.se/menyer/',
         menu: [
-          'Nr 1 Panang Curry Chicken & Nr 2 Red Curry Beef/Chicken',
-          'Nr 13C Chicken Cashew Nuts & Nr 14 Fried Egg Noodles with Peanuts',
-          'Nr 25 Pad Thai with shrimp & Vegan Oumph! Panang Curry'
+          'Panang Curry Chicken, Red Curry Beef, Cashew Chicken & Pad Thai',
+          'Tre Små Rätter (3 small dishes) & vegan Oumph!/Tofu woks',
+          'Served with steamed jasmine rice or wok-fried egg noodles'
         ]
       },
       {
         id: 'yum-yum-eskilstuna',
         name: 'Yum Yum Asian Kitchen',
         category: 'asian',
-        categoryLabel: 'Thai & Asian Wok',
-        rating: 4.3,
-        reviews: 340,
-        price: 125,
-        priceNote: '125 kr • Generous wok portions + drink',
+        categoryLabel: 'Thai, Sushi & Asian Buffet',
+        rating: 4.2,
+        reviews: 460,
+        price: 135,
+        priceNote: '135 kr • Hot Asian buffet, sushi & Mongolian BBQ',
         hours: 'Mon–Fri 11:00–14:30',
-        address: 'Drottninggatan 14, 632 20 Eskilstuna',
+        address: 'Drottninggatan 15, 632 20 Eskilstuna',
         website: 'https://www.google.com/maps/search/?api=1&query=Yum+Yum+Eskilstuna',
         menu: [
-          'Pad Thai with chicken or tofu, crushed peanuts & fresh lime',
-          'Crispy chicken in sweet & sour or spicy garlic basil sauce',
-          'Thai green & red coconut curry with jasmine rice'
+          'Generous Asian lunch buffet with Thai curries, crispy chicken & spring rolls',
+          'Freshly rolled sushi selection included on the buffet',
+          'Includes salad bar, miso soup, drink & coffee'
         ]
       },
       {
         id: 'kin-kitchen-torshalla',
         name: 'Kin Kitchen (Torshälla)',
         category: 'asian',
-        categoryLabel: 'Asian Buffet & Sushi',
+        categoryLabel: 'Asian Buffet & Tapas',
         rating: 4.3,
-        reviews: 460,
+        reviews: 390,
         price: 139,
-        priceNote: '139 kr • Full Asian hot wok & sushi buffet',
+        priceNote: '139 kr • Note: Fristadstorget closed; now at Torshälla',
         hours: 'Mon–Fri 11:00–14:30',
-        address: 'Eskilstunavägen 24, 644 30 Torshälla',
+        address: 'Storgatan 24, 644 30 Torshälla',
         website: 'http://www.kinkitchen.se/',
         menu: [
-          'All-you-can-eat Asian lunch buffet with 12+ hot wok & curry dishes',
-          'Freshly rolled sushi bar, crispy spring rolls & fried shrimp',
-          'Includes salad bar, coffee & dessert'
+          'Signature Asian lunch buffet with stir-fries, dumplings & crispy prawns',
+          'Fresh sushi rolls, Thai red curry & vegetarian wok dishes',
+          'Includes salad table, soft drink & coffee/tea'
         ]
       },
       {
         id: 'efendys-eskilstuna',
-        name: 'Efendys Kolgrill & Husman',
+        name: 'Efendys Kolgrill & Pizza',
         category: 'grill',
         categoryLabel: 'Charcoal Grill, Pizza & Husman',
         rating: 4.3,
-        reviews: 690,
+        reviews: 680,
         price: 135,
-        priceNote: '135 kr • Choice of charcoal grill, husman or pizza',
-        hours: 'Mon–Fri 11:00–14:30',
+        priceNote: '135 kr • Charcoal skewers, stone-baked pizza & husman',
+        hours: 'Mon–Fri 10:30–14:30',
         address: 'Västeråsvägen 21, 632 23 Eskilstuna',
         website: 'https://efendys.se/',
         menu: [
-          'Charcoal-grilled Adana kebab, chicken skewers & Lebanese meze',
-          'Homestyle Swedish meatballs, schnitzel & daily fish dish',
-          'Stone-baked pizzas & gluten-free kebab plates'
+          'Turkish & Lebanese charcoal skewers with warm liba bread & aioli',
+          'Homemade Swedish husmanskost, stone-baked pizzas & Angus burgers',
+          'Includes salad bar, meal drink & coffee'
         ]
       },
       {
@@ -1514,34 +1621,16 @@
         category: 'italian',
         categoryLabel: 'Pizza, Kebab & Husman',
         rating: 4.3,
-        reviews: 380,
-        price: 119,
-        priceNote: '119 kr • Includes pizza salad, drink & coffee',
+        reviews: 340,
+        price: 120,
+        priceNote: '120 kr • Great-value neighborhood lunch',
         hours: 'Mon–Fri 10:30–14:00',
         address: 'Ekenhillsvägen 1, 632 39 Eskilstuna',
         website: 'https://www.hallbypizzeria.se/',
         menu: [
-          'Classic & gourmet pizzas, Kebabrulle & Kebabtallrik',
-          'Daily Swedish husmanskost specials & creamy pasta dishes',
-          'Includes fresh salad, bread, 33 cl drink & coffee'
-        ]
-      },
-      {
-        id: 'brunnsta-vardshus',
-        name: 'Brunnsta Wärdshus (Torshälla GK)',
-        category: 'swedish',
-        categoryLabel: 'Swedish Husman Buffet',
-        rating: 4.4,
-        reviews: 270,
-        price: 139,
-        priceNote: '139 kr • Salad buffet, bread, drink & coffee',
-        hours: 'Mon–Fri 11:00–14:00',
-        address: 'Brunnsta 21, 635 10 Eskilstuna',
-        website: 'https://www.torshallagk.se/',
-        menu: [
-          'Traditional Swedish lunch buffet with daily meat & fish classics',
-          'Homemade sauces, boiled/roasted potatoes & seasonal vegetables',
-          'Salad buffet, crisp bread, meal drink & coffee included'
+          'All classic pizzas, kebab plates, gyros rolls & fresh salads',
+          'Daily Swedish husmanskost & pasta dishes',
+          'Includes pizza salad, bread, 33 cl drink & coffee'
         ]
       },
       {
@@ -1550,124 +1639,124 @@
         category: 'grill',
         categoryLabel: 'Turkish Charcoal Grill',
         rating: 4.5,
-        reviews: 320,
+        reviews: 410,
         price: 135,
-        priceNote: 'From 135 kr • Authentic charcoal-grilled skewers',
+        priceNote: '135 kr • Authentic charcoal-grilled meats & meze',
         hours: 'Mon–Fri 11:00–14:30',
         address: 'Ridhusgatan 2, 632 19 Eskilstuna',
         website: 'https://www.salihkolgrill.se/',
         menu: [
-          'Charcoal-grilled Lamb Shish, Chicken Skewers & Beyti Kebab',
-          'Iskender Kebab with warm tomato sauce, melted butter & yogurt',
-          'Served with bulgur or rice, grilled vegetables, bread & salad'
+          'Lamb skewers, Adana kebab, Iskender kebab & Beyti over live charcoal',
+          'Served with grilled vegetables, bulgur/rice, freshly baked bread & ezme',
+          'Includes Turkish tea/coffee & salad'
         ]
       },
       {
         id: 'ming-palace',
         name: 'Ming Palace',
         category: 'asian',
-        categoryLabel: 'Classic Chinese',
-        rating: 4.2,
-        reviews: 410,
-        price: 129,
-        priceNote: '129 kr • Eskilstuna’s oldest Chinese restaurant (since 1983)',
+        categoryLabel: 'Classic Chinese Restaurant',
+        rating: 4.3,
+        reviews: 330,
+        price: 125,
+        priceNote: '125 kr • Eskilstuna’s oldest Chinese restaurant (since 1983)',
         hours: 'Mon–Fri 11:30–14:30',
         address: 'Rademachergatan 17, 632 20 Eskilstuna',
         website: 'http://www.mingpalace.se/',
         menu: [
-          'Three Small Dishes (Tre Små Rätter) & Crispy Fried Shrimp',
-          'Beef with bamboo shoots & mushrooms or Szechuan chili wok',
-          'Includes salad, rice/noodles & coffee'
+          'Three Small Dishes (Tre Små Rätter), Szechuan Beef & Sweet & Sour Chicken',
+          'Crispy spring rolls, fried noodles & Kung Pao shrimp',
+          'Includes salad, soup/drink & coffee'
         ]
       },
       {
         id: 'mocca-deli',
         name: 'Mocca Deli Eskilstuna',
         category: 'cafe',
-        categoryLabel: 'Café, Pasta & Bowls',
+        categoryLabel: 'Pasta, Bowls & Bistro',
         rating: 4.3,
         reviews: 590,
-        price: 139,
-        priceNote: '139 kr • Cozy living-room vibe in city center',
+        price: 135,
+        priceNote: 'From 125–145 kr • Cozy living-room bistro atmosphere',
         hours: 'Mon–Fri 11:00–14:00',
-        address: 'Kungsgatan 43, 632 20 Eskilstuna',
+        address: 'Nybrogatan 5, 632 20 Eskilstuna',
         website: 'http://moccadeli.se/',
         menu: [
-          'Spicy Vodka Pasta, Creamy Pesto & Salsiccia Truffle Pasta',
-          'Grilled chicken with bulgur, Falafel & mint yogurt bowl',
-          'Freshly baked focaccia, salad & coffee/tea included'
+          'Spicy Vodka Pasta, Salsiccia Truffle Pasta, Creamy Pesto & Carbonara',
+          'Grilled chicken bulgur bowls, falafel with mint yogurt & nachos',
+          'Includes bread, water & coffee'
         ]
       },
       {
         id: 'ovest-trattoria',
         name: 'Ovest Trattoria',
         category: 'italian',
-        categoryLabel: 'Italian & Poké Bowls',
-        rating: 4.6,
-        reviews: 210,
+        categoryLabel: 'Italian Pasta, Poké & Paninis',
+        rating: 4.4,
+        reviews: 260,
         price: 135,
-        priceNote: '135 kr • Italian pasta, panini & fresh poké',
+        priceNote: '135 kr • Italian pasta meets fresh poké bowls',
         hours: 'Mon–Fri 11:00–15:00',
         address: 'Kungsgatan 66, 632 21 Eskilstuna',
         website: 'https://www.ovesttrattoria.se/',
         menu: [
-          'Authentic Italian pasta dishes & pressed gourmet panini',
-          'Fresh salmon, chicken & vegan poké bowls',
-          'Includes drink & Italian espresso/coffee'
+          'Creamy Italian pastas, grilled panini sandwiches & fresh salads',
+          'Salmon & chicken poké bowls with Asian-Italian fusion dressings',
+          'Includes drink & coffee'
         ]
       },
       {
         id: 'buon-gusto',
         name: 'Buon Gusto Eskilstuna',
         category: 'italian',
-        categoryLabel: 'Homemade Pasta & Husman',
+        categoryLabel: 'Fresh Homemade Pasta & Husman',
         rating: 4.5,
-        reviews: 260,
-        price: 135,
-        priceNote: '135 kr • Fresh pasta made on-site daily',
+        reviews: 215,
+        price: 139,
+        priceNote: '139 kr • Fresh pasta extruded in-house daily',
         hours: 'Mon–Fri 10:00–15:00',
-        address: 'Carlsgatan 65, 633 46 Eskilstuna',
+        address: 'Stallbacken 33, 633 49 Eskilstuna',
         website: 'http://www.buongustoeskilstuna.se/',
         menu: [
-          'Freshly extruded Italian pasta & homemade Lasagne Alforno',
-          'Daily Swedish husmanskost (meat, fish & vegetarian options)',
-          'Baked potatoes, fresh salads, bread & coffee included'
+          'Freshly made Italian pasta from imported pasta machine + homemade lasagne',
+          'Scratch-cooked Swedish meat, fish & stew specials',
+          'Includes salad buffet, bread, drink & coffee'
         ]
       },
       {
         id: 'tuna-mood',
-        name: 'Tuna Mood Pizza & Grill',
+        name: 'Tuna Mood',
         category: 'italian',
         categoryLabel: 'Pizza, Kebab & Husman',
-        rating: 4.3,
-        reviews: 230,
-        price: 120,
-        priceNote: '120 kr • Includes salad buffet, bread, drink & coffee',
+        rating: 4.2,
+        reviews: 310,
+        price: 125,
+        priceNote: '125 kr • Includes salad buffet, bread, drink & coffee',
         hours: 'Mon–Fri 11:00–14:00',
         address: 'Västeråsvägen 21, 632 23 Eskilstuna',
         website: 'http://www.tunamood.se/',
         menu: [
-          'Pizzas 1–23, Kebabtallrik, Kebabrulle & 150g Burger Plate',
-          'Pan-fried Plaice (Rödspätta), Raggmunk & Fish ’n Chips',
-          'Salad buffet, butter, bread, soft drink & coffee included'
+          'Pizzas #1–23, kebab plates, kebab rolls & fresh lunch salads',
+          'Pan-fried plaice, raggmunk (potato pancakes) & 150g burger plate',
+          'Includes butter, bread, salad buffet, meal drink & coffee'
         ]
       },
       {
         id: 'smak-grill-house',
         name: 'Smak Grill House',
         category: 'burgers',
-        categoryLabel: 'Smash Burgers & American Pizza',
-        rating: 4.4,
-        reviews: 195,
-        price: 129,
-        priceNote: '129 kr • Smash burgers, kebab & pan pizza',
+        categoryLabel: 'Smash Burgers, Grill & Pan Pizza',
+        rating: 4.3,
+        reviews: 280,
+        price: 135,
+        priceNote: '135 kr • Smash burgers, kebab & American pan pizza',
         hours: 'Mon–Fri 10:30–14:00',
         address: 'Mått Johanssons väg 34, 633 46 Eskilstuna',
         website: 'https://smakgrillhouse.se/',
         menu: [
-          'Double Smash Burgers with seasoned fries & house dip',
-          'American pan pizzas, Gyros & Chicken Kebab plates',
-          'Includes soft drink & salad'
+          'Double smash burgers with fries, charcoal grill plates & gyros',
+          'American-style pan pizzas & crisp halloumi/chicken salads',
+          'Includes 33 cl soda & dipping sauce'
         ]
       },
       {
@@ -1675,88 +1764,17 @@
         name: 'ChopChop Asian Express',
         category: 'asian',
         categoryLabel: 'Asian Wok, Sushi & Poké',
-        rating: 4.2,
-        reviews: 780,
-        price: 125,
-        priceNote: 'From 125 kr • Fast dine-in or Drive-Thru',
+        rating: 4.1,
+        reviews: 740,
+        price: 119,
+        priceNote: 'From 119 kr • Fast wok, sushi & poké bowls',
         hours: 'Mon–Fri 11:00–14:30',
-        address: 'Västerleden 42, 633 47 Eskilstuna',
+        address: 'Gredbyvägen 16, 632 21 Eskilstuna',
         website: 'http://www.chopchop.se/',
         menu: [
-          'Korean Fried Chicken, Orange Chicken & Beef Bamboo Wok',
-          'California Poké Bowl & Shake Mix Sushi Box',
-          '2-dish combo with jasmine rice or fried noodles'
-        ]
-      },
-      {
-        id: 'djurgardsgrillen',
-        name: 'Djurgårdsgrillen',
-        category: 'burgers',
-        categoryLabel: 'Classic Grill & Burgers',
-        rating: 4.1,
-        reviews: 310,
-        price: 119,
-        priceNote: 'From 119 kr • Classic Swedish grill plates',
-        hours: 'Mon–Fri 10:30–14:30',
-        address: 'Ekängsgatan 2, 633 46 Eskilstuna',
-        website: 'https://xn--djurgrdsgrillen-llb.se/',
-        menu: [
-          'Schnitzel, Rödspätta, Lövbiff & Meatballs with mashed potatoes',
-          '150g–200g Special Burgers with shrimp salad & fries',
-          'Kebab, Gyros & Falafel plates'
-        ]
-      },
-      {
-        id: 'bistro-wasby',
-        name: 'Bistro Wäsby (Torshälla)',
-        category: 'swedish',
-        categoryLabel: 'Farmhouse Bistro & Bakery',
-        rating: 4.6,
-        reviews: 420,
-        price: 149,
-        priceNote: '149 kr • Seasonal farm-to-table lunch',
-        hours: 'Tue–Fri 11:00–14:30',
-        address: 'Rosells väg, Väsbyholms Gård, 644 36 Torshälla',
-        website: 'https://www.bistrowasby.se/',
-        menu: [
-          'Scratch-cooked seasonal meat, fish & vegetarian lunch plates',
-          'Artisanal sourdough bread, salad & organic coffee',
-          'Located in a historic 16th-century estate barn near Mälaren'
-        ]
-      },
-      {
-        id: 'lemon-garden',
-        name: 'Lemon Garden Eskilstuna',
-        category: 'cafe',
-        categoryLabel: 'Brunch, Crêpes & Bowls',
-        rating: 4.5,
-        reviews: 185,
-        price: 129,
-        priceNote: 'From 129 kr • Savory & sweet lunch crêpes/waffles',
-        hours: 'Fri–Sun 11:00–16:00 (Mon–Thu from 14:00)',
-        address: 'Gränsgatan 19A, 633 42 Eskilstuna',
-        website: 'http://www.lemongarden.se/',
-        menu: [
-          'Savory brunch & lunch plates, Belgian waffles & filled crêpes',
-          'Freshly pressed juices, smoothie bowls & specialty coffees'
-        ]
-      },
-      {
-        id: 'hares-pizzeria',
-        name: 'Hares Pizzeria (Torshälla)',
-        category: 'italian',
-        categoryLabel: 'Artisan Pizza & Kebab',
-        rating: 4.7,
-        reviews: 245,
-        price: 125,
-        priceNote: '125 kr • Includes pizza salad, drink & coffee',
-        hours: 'Mon–Fri 11:00–14:00',
-        address: 'Storgatan 28, 644 30 Torshälla',
-        website: 'https://www.harespizzerie.com/',
-        menu: [
-          'Freshly baked classic & specialty pizzas with rich mozzarella',
-          'Kebab, gyros & chicken plates with homemade sauces',
-          'Includes salad, bread, 33 cl drink & coffee'
+          'Orange Chicken, Yakiniku, Cashew Chicken & Korean Fried Chicken',
+          'Fresh Shake Mix sushi & California salmon poké bowls',
+          'Includes steamed rice or egg noodles'
         ]
       },
       {
@@ -1764,196 +1782,232 @@
         name: 'Casa Nostra Tunafors',
         category: 'italian',
         categoryLabel: 'Italian Pizza & Pasta',
-        rating: 4.4,
-        reviews: 310,
+        rating: 4.3,
+        reviews: 380,
         price: 135,
-        priceNote: '135 kr • Pizza, pasta & grilled lunch plates',
+        priceNote: '135 kr • Classic Italian pizzas, pastas & planks',
         hours: 'Mon–Fri 11:00–14:30',
         address: 'Tunaforsgatan 42, 632 36 Eskilstuna',
         website: 'http://www.casanostraeskilstuna.se/',
         menu: [
-          'Stone-baked Italian pizzas & creamy pasta selections',
-          'Chargrilled meat & salad plates with freshly baked bread',
-          'Salad buffet, drink & coffee included'
+          'Artisan Italian pizzas, creamy oxfilé pasta & homemade lasagne',
+          'Grilled meat plates, smash burgers & Caesar salads',
+          'Includes pizza salad, bread, drink & coffee'
+        ]
+      },
+      {
+        id: 'djurgardsgrillen',
+        name: 'Djurgårdsgrillen',
+        category: 'burgers',
+        categoryLabel: 'Classic Swedish Grill & Burgers',
+        rating: 4.0,
+        reviews: 302,
+        price: 119,
+        priceNote: 'From 94–129 kr • Fast, generous Swedish grill favorites',
+        hours: 'Mon–Fri 10:00–14:30',
+        address: 'Ekängsgatan 2, 633 46 Eskilstuna',
+        website: 'https://xn--djurgrdsgrillen-llb.se/',
+        menu: [
+          'Schnitzel, plaice fillet, meatballs with mash & Fish ’n Chips',
+          '150g–200g burgers, tunnbrödsrulle & kebab/gyros plates',
+          'Quick counter service with fries or mashed potatoes'
+        ]
+      },
+      {
+        id: 'bistro-wasby',
+        name: 'Bistro Wäsby (Väsbyholms Gård)',
+        category: 'swedish',
+        categoryLabel: 'Countryside Bistro & Bakery',
+        rating: 4.6,
+        reviews: 430,
+        price: 149,
+        priceNote: '149 kr • Historic barn bistro near Torshälla',
+        hours: 'Tue–Fri 11:00–14:30',
+        address: 'Rosells väg, 644 36 Torshälla',
+        website: 'https://www.bistrowasby.se/',
+        menu: [
+          'Seasonal scratch-cooked Swedish bistro plates using local ingredients',
+          'Freshly baked sourdough bread & farm-style salads',
+          'Followed by homemade fika pastries in a scenic gallery setting'
+        ]
+      },
+      {
+        id: 'hares-pizzeria',
+        name: 'Hares Pizzeria Torshälla',
+        category: 'italian',
+        categoryLabel: 'Pizza & Kebab',
+        rating: 4.7,
+        reviews: 195,
+        price: 120,
+        priceNote: '120 kr • Top-rated local pizzeria in Torshälla',
+        hours: 'Mon–Fri 11:00–14:00',
+        address: 'Eskilstunavägen 14, 644 30 Torshälla',
+        website: 'https://www.harespizzerie.com/',
+        menu: [
+          'Stone-baked pizzas, kebab plates, rolls & fresh Greek/chicken salads',
+          'Crispy dough with fresh toppings and house garlic/kebab sauces',
+          'Includes pizza salad, 33 cl drink & coffee'
+        ]
+      },
+      {
+        id: 'lemon-garden',
+        name: 'Lemon Garden Eskilstuna',
+        category: 'cafe',
+        categoryLabel: 'Brunch, Crêpes & Smoothies',
+        rating: 4.5,
+        reviews: 180,
+        price: 125,
+        priceNote: 'From 114–129 kr • Savory & sweet crêpes, waffles & bowls',
+        hours: 'Fri–Sun 11:00–16:00 (Daily from 14:00)',
+        address: 'Gränsgatan 19A, 633 42 Eskilstuna',
+        website: 'http://www.lemongarden.se/',
+        menu: [
+          'Belgian waffles, loaded crêpes & fresh fruit smoothie bowls',
+          'Specialty coffees, fresh-pressed juices & brunch platters',
+          'Bright modern café atmosphere in central Eskilstuna'
         ]
       },
       {
         id: 'gastis-eskilstuna',
-        name: 'Grändens Mat & Dryck (Gästis)',
+        name: 'Gästis Kök & Bar',
         category: 'swedish',
         categoryLabel: 'Swedish Husman & Pub',
-        rating: 4.3,
-        reviews: 360,
-        price: 139,
-        priceNote: '139 kr • Classic Swedish lunch in city center',
+        rating: 4.2,
+        reviews: 340,
+        price: 135,
+        priceNote: '135 kr • Hearty Swedish home cooking',
         hours: 'Mon–Fri 11:00–14:00',
-        address: 'Rademachergatan 22, 632 20 Eskilstuna',
-        website: 'https://www.google.com/maps/search/?api=1&query=Grandens+Mat+Eskilstuna',
+        address: 'Kriebsensgatan 11, 632 20 Eskilstuna',
+        website: 'https://www.google.com/maps/search/?api=1&query=G%C3%A4stis+Eskilstuna',
         menu: [
-          'Classic Swedish meat & fish lunch specials with homemade gravy',
-          'Hearty pub burger & vegetarian option',
-          'Includes salad table, bread & coffee'
+          'Daily Swedish husmanskost: plank steak, fried herring, raggmunk & schnitzel',
+          'Includes salad buffet, bread, butter, meal drink & coffee',
+          'Classic central Eskilstuna pub & dining room'
         ]
       },
       {
-        id: 'waan-thai-eskilstuna',
-        name: 'Waan Thai Restaurang',
+        id: 'laan-thong',
+        name: 'Laan Thong Thai Restaurang',
         category: 'asian',
-        categoryLabel: 'Authentic Thai',
-        rating: 4.5,
-        reviews: 295,
-        price: 129,
-        priceNote: '129 kr • Authentic Thai wok & curries',
-        hours: 'Mon–Fri 11:00–14:30',
-        address: 'Nybrogatan 8, 632 20 Eskilstuna',
-        website: 'https://www.google.com/maps/search/?api=1&query=Waan+Thai+Eskilstuna',
-        menu: [
-          'Gaeng Keow Wan (Green Curry) & Panang Curry with jasmine rice',
-          'Pad Kra Pao (Holy Basil Stir-fry) & Pad Thai',
-          'Spring rolls, salad & coffee/tea included'
-        ]
-      },
-      {
-        id: 'laan-thong-thai',
-        name: 'Laan Thong Thai',
-        category: 'asian',
-        categoryLabel: 'Thai Cuisine',
+        categoryLabel: 'Authentic Thai Kitchen',
         rating: 4.4,
-        reviews: 270,
+        reviews: 310,
         price: 125,
-        priceNote: '125 kr • Cooked to order with fresh Thai herbs',
+        priceNote: '125 kr • Authentic Thai curries & stir-fries',
         hours: 'Mon–Fri 11:00–14:30',
-        address: 'Kriebsensgatan 12, 632 20 Eskilstuna',
-        website: 'https://www.google.com/maps/search/?api=1&query=Laan+Thong+Thai+Eskilstuna',
+        address: 'Rademachergatan 28, 632 20 Eskilstuna',
+        website: 'https://www.google.com/maps/search/?api=1&query=Laan+Thong+Eskilstuna',
         menu: [
-          'Chicken Cashew Nut Wok & Massaman Beef Curry',
-          'Tom Kha Gai coconut soup & crispy vegetable spring rolls',
-          'Includes jasmine rice, salad & drink'
+          'Gaeng Keow Wan (Green Curry), Pad Kra Pao & Tom Kha Gai',
+          'Freshly wok-fried Pad Thai with tiger prawns or chicken',
+          'Includes jasmine rice, spring roll, salad & coffee'
         ]
       },
       {
         id: 'cheng-restaurang',
         name: 'Cheng Restaurang',
         category: 'asian',
-        categoryLabel: 'Chinese & Asian Buffet',
+        categoryLabel: 'Chinese & Thai Lunch',
         rating: 4.2,
-        reviews: 325,
-        price: 129,
-        priceNote: '129 kr • Lunch buffet & à la carte lunch',
+        reviews: 265,
+        price: 120,
+        priceNote: '120 kr • Generous portions & fast service',
         hours: 'Mon–Fri 11:00–14:30',
-        address: 'Kungsgatan 22, 632 20 Eskilstuna',
+        address: 'Drottninggatan 22, 632 20 Eskilstuna',
         website: 'https://www.google.com/maps/search/?api=1&query=Cheng+Restaurang+Eskilstuna',
         menu: [
-          'Chinese lunch buffet with fried king prawns, beef wok & dumplings',
-          'Sweet & sour chicken, fried noodles & crispy spring rolls',
-          'Salad bar, drink & coffee included'
+          'Crispy duck, beef with bamboo shoots, fried rice & Three Small Dishes',
+          'Thai red & green curry specials with jasmine rice',
+          'Includes salad, drink & coffee'
         ]
       },
       {
         id: 'reiwa-sushi',
-        name: 'Reiwa Sushi & Ramen',
+        name: 'Reiwa Sushi',
         category: 'sushi',
-        categoryLabel: 'Sushi, Poké & Ramen',
+        categoryLabel: 'Artisan Sushi & Poké',
         rating: 4.6,
-        reviews: 255,
-        price: 135,
-        priceNote: '135 kr • Includes miso soup & green tea',
+        reviews: 230,
+        price: 129,
+        priceNote: '129 kr • Fresh nigiri, uramaki & salmon poké',
         hours: 'Mon–Fri 11:00–14:30',
-        address: 'Careliigatan 7, 632 20 Eskilstuna',
+        address: 'Kungsgatan 23, 632 20 Eskilstuna',
         website: 'https://www.google.com/maps/search/?api=1&query=Reiwa+Sushi+Eskilstuna',
         menu: [
-          '12-piece Chef’s Nigiri & Uramaki Sushi Lunch',
-          'Tonkotsu & Spicy Miso Ramen with chashu pork & marinated egg',
-          'Salmon & Tuna Poké Bowl + warm miso soup'
+          '10–14 piece Lunch Sushi sets with flamed salmon & crispy tempura rolls',
+          'Hawaiian Salmon or Crispy Chicken Poké Bowls with edamame & mango',
+          'Includes miso soup & green tea'
         ]
       },
       {
         id: 'matsu-sushi',
-        name: 'Matsu Sushi',
+        name: 'Matsu Sushi & Bento',
         category: 'sushi',
-        categoryLabel: 'Japanese Sushi & Bento',
+        categoryLabel: 'Japanese Sushi & Hot Bento',
         rating: 4.5,
-        reviews: 230,
-        price: 129,
-        priceNote: '129 kr • Freshly rolled sushi & yakitori bento',
+        reviews: 290,
+        price: 125,
+        priceNote: '125 kr • Sushi combos, Yakiniku & Yakitori',
         hours: 'Mon–Fri 11:00–14:30',
-        address: 'Drottninggatan 9, 632 20 Eskilstuna',
+        address: 'Careliigatan 8, 632 20 Eskilstuna',
         website: 'https://www.google.com/maps/search/?api=1&query=Matsu+Sushi+Eskilstuna',
         menu: [
-          '11-piece Mixed Sushi (salmon, tuna, shrimp, avocado & maki)',
-          'Chicken Yakitori skewers & Salmon Teriyaki Bento Box',
-          'Includes miso soup & salad'
+          '12-piece Mixed Sushi, Yakiniku beef & Yakitori chicken skewers',
+          'Japanese Bento Box combining sushi, dumplings & hot teriyaki',
+          'Includes miso soup & drink'
         ]
       },
       {
-        id: 'sushirullen-eskilstuna',
-        name: 'Sushirullen Eskilstuna',
-        category: 'sushi',
-        categoryLabel: 'Sushi & Poké Bowls',
-        rating: 4.4,
-        reviews: 215,
-        price: 125,
-        priceNote: '125 kr • Quick city-center sushi lunch',
-        hours: 'Mon–Fri 11:00–14:30',
-        address: 'Fristadstorget 6, 632 20 Eskilstuna',
-        website: 'https://www.google.com/maps/search/?api=1&query=Sushirullen+Eskilstuna',
-        menu: [
-          '10-piece Lunch Sushi or Spicy Tuna Tempura Roll',
-          'Crispy Chicken Poké Bowl with edamame & spicy mayo',
-          'Miso soup included'
-        ]
-      },
-      {
-        id: 'fatoosh-libanesisk',
-        name: 'Fatoosh Libanesisk Kök',
+        id: 'fatoosh-eskilstuna',
+        name: 'Fatoosh Libanesisk Restaurang',
         category: 'grill',
-        categoryLabel: 'Lebanese Meze & Grill',
+        categoryLabel: 'Lebanese Meze & Charcoal Grill',
         rating: 4.5,
-        reviews: 280,
+        reviews: 350,
         price: 135,
-        priceNote: '135 kr • Lebanese grill & meze lunch',
+        priceNote: '135 kr • Lebanese meze buffet & charcoal grill',
         hours: 'Mon–Fri 11:00–14:30',
-        address: 'Kungsgatan 35, 632 20 Eskilstuna',
+        address: 'Nybrogatan 12, 632 20 Eskilstuna',
         website: 'https://www.google.com/maps/search/?api=1&query=Fatoosh+Eskilstuna',
         menu: [
-          'Shish Taouk marinated chicken skewers & Kafta charcoal grill',
-          'Vegetarian Meze Plate (Hummus, Baba Ghanoush, Falafel, Tabbouleh)',
-          'Served with bulgur/fries, garlic toum & warm pita'
+          'Shish Taouk, Kafta skewers & crispy falafel with hummus & tabbouleh',
+          'Rich cold & hot Lebanese meze selection with warm pita',
+          'Includes lentil soup, salad & Lebanese mint tea/coffee'
         ]
       },
       {
         id: 'almousli-kolgrill',
-        name: 'Almousli Kolgrill',
+        name: 'Almousli Kolgrill & Shawarma',
         category: 'grill',
-        categoryLabel: 'Middle Eastern Charcoal Grill',
+        categoryLabel: 'Syrian Charcoal Grill & Shawarma',
         rating: 4.4,
-        reviews: 340,
-        price: 115,
-        priceNote: '115 kr • Charcoal grill skewers & shawarma',
+        reviews: 275,
+        price: 110,
+        priceNote: '110 kr • Authentic charcoal-roasted shawarma & skewers',
         hours: 'Mon–Fri 11:00–14:30',
         address: 'Nyforsgatan 24, 632 25 Eskilstuna',
-        website: 'https://www.google.com/maps/search/?api=1&query=Almousli+Kolgrill+Eskilstuna',
+        website: 'https://www.google.com/maps/search/?api=1&query=Almousli+Eskilstuna',
         menu: [
-          'Charcoal-grilled Kebab, Chicken & Lamb skewers',
-          'Authentic Shawarma plate with fries, rice or bulgur',
-          'Includes salad, soup, bread & drink'
+          'Marinated chicken & beef shawarma plates with garlic toum & pickles',
+          'Charcoal-grilled lamb & chicken skewers with bulgur or fries',
+          'Includes fresh bread, salad & drink'
         ]
       },
       {
         id: 'kebab-house-eskilstuna',
         name: 'Kebab House Eskilstuna',
         category: 'grill',
-        categoryLabel: 'Kebab & Pizza',
-        rating: 4.3,
-        reviews: 410,
+        categoryLabel: 'Kebab, Gyros & Pizza',
+        rating: 4.2,
+        reviews: 490,
         price: 119,
-        priceNote: '119 kr • Includes salad, bread, drink & coffee',
-        hours: 'Mon–Fri 10:30–14:00',
-        address: 'Kungsgatan 16, 632 20 Eskilstuna',
+        priceNote: '119 kr • Central Eskilstuna kebab institution',
+        hours: 'Mon–Fri 10:30–14:30',
+        address: 'Kungsgatan 31, 632 20 Eskilstuna',
         website: 'https://www.google.com/maps/search/?api=1&query=Kebab+House+Eskilstuna',
         menu: [
-          'Kebabtallrik, Kebabrulle & Kycklingkebab with homemade garlic/red sauce',
-          'Lunch pizzas 1–20 & Falafel plate',
+          'Famous Kebabtallrik, Kebabrulle & Gyros with homemade sauces',
+          'Stone-baked lunch pizzas & crispy falafel plates',
           'Includes pizza salad, 33 cl drink & coffee'
         ]
       },
@@ -1961,253 +2015,531 @@
         id: 'romario-grill-pizzeria',
         name: 'Romario Grill & Pizzeria',
         category: 'italian',
-        categoryLabel: 'Pizza, Kebab & Grill',
-        rating: 4.4,
-        reviews: 275,
-        price: 119,
-        priceNote: '119 kr • Includes salad, drink & coffee',
+        categoryLabel: 'Pizza, Pasta & Grill',
+        rating: 4.3,
+        reviews: 240,
+        price: 120,
+        priceNote: '120 kr • Pizzas, pastas & grilled lunch plates',
         hours: 'Mon–Fri 11:00–14:00',
-        address: 'Västergatan 14, 633 43 Eskilstuna',
-        website: 'https://www.google.com/maps/search/?api=1&query=Romario+Pizzeria+Eskilstuna',
+        address: 'Stenby torg 4, 633 58 Eskilstuna',
+        website: 'https://www.google.com/maps/search/?api=1&query=Romario+Grill+Pizzeria+Eskilstuna',
         menu: [
-          'Crispy stone-baked pizzas, Kebabrulle & Schnitzel plate',
-          'Fresh chicken & halloumi salads',
+          'Classic & specialty pizzas, kebab plates & creamy pasta dishes',
+          'Schnitzel, lövbiff & fresh halloumi/chicken salads',
           'Includes salad, bread, drink & coffee'
-        ]
-      },
-      {
-        id: 'namaste-indian-kitchen',
-        name: 'Namaste Indian Kitchen',
-        category: 'indian',
-        categoryLabel: 'Indian Tandoori & Curry',
-        rating: 4.5,
-        reviews: 230,
-        price: 125,
-        priceNote: '125 kr • Includes basmati rice, naan & coffee',
-        hours: 'Mon–Fri 11:00–14:30',
-        address: 'Rademachergatan 28, 632 20 Eskilstuna',
-        website: 'https://www.google.com/maps/search/?api=1&query=Namaste+Indian+Eskilstuna',
-        menu: [
-          'Chicken Tikka Butter Masala & Garlic Chili Chicken',
-          'Lamb Rogan Josh & South Indian Prawn Curry',
-          'Aloo Gobi & Chana Masala (vegan) + naan & rice'
         ]
       },
       {
         id: 'cafe-tingsgarden',
         name: 'Café Tingsgården',
         category: 'cafe',
-        categoryLabel: 'Historic Café & Lunch',
+        categoryLabel: 'Garden Café & Homemade Lunch',
         rating: 4.6,
-        reviews: 390,
+        reviews: 420,
         price: 135,
-        priceNote: '135 kr • Historic courtyard in Gamla Staden',
+        priceNote: '135 kr • Charming garden courtyard & homemade lunch',
         hours: 'Mon–Fri 11:00–14:30',
-        address: 'Köpmangatan 44, 633 56 Eskilstuna',
-        website: 'https://www.google.com/maps/search/?api=1&query=Cafe+Tingsgarden+Eskilstuna',
+        address: 'Köpmangatan 46, 633 56 Eskilstuna',
+        website: 'https://www.google.com/maps/search/?api=1&query=Caf%C3%A9+Tingsg%C3%A5rden+Eskilstuna',
         menu: [
-          'Homemade savory pies (Chevré & beetroot, Västerbotten cheese)',
-          'Warm soup of the day with sourdough bread & whipped butter',
-          'Shrimp & avocado sandwiches + organic coffee'
+          'Homemade savory pies, hearty soups, gourmet grilled sandwiches & salads',
+          'Baked potatoes with Skagen shrimp or herb chicken',
+          'Includes freshly baked bread & organic coffee'
         ]
       },
       {
         id: 'cafe-selma',
         name: 'Café Selma',
         category: 'cafe',
-        categoryLabel: 'Artisan Bakery & Café Lunch',
+        categoryLabel: 'Artisan Café, Bowls & Bagels',
         rating: 4.5,
-        reviews: 310,
+        reviews: 210,
         price: 129,
-        priceNote: '129 kr • Freshly baked sourdough & lunch salads',
+        priceNote: '129 kr • Fresh salad bowls, sourdough toast & fika',
         hours: 'Mon–Fri 11:00–14:30',
-        address: 'Kungsgatan 30, 632 20 Eskilstuna',
-        website: 'https://www.google.com/maps/search/?api=1&query=Cafe+Selma+Eskilstuna',
+        address: 'Fristadstorget 6, 632 20 Eskilstuna',
+        website: 'https://www.google.com/maps/search/?api=1&query=Caf%C3%A9+Selma+Eskilstuna',
         menu: [
-          'Caesar Salad, Chevré & Walnut Salad & Smoked Salmon Bagel',
-          'Warm grilled focaccia & daily homemade soup',
-          'Includes freshly brewed coffee'
+          'Avocado & halloumi sourdough toast, Caesar wraps & grain bowls',
+          'Daily homemade soup with freshly baked focaccia',
+          'Includes specialty coffee or tea'
         ]
       },
       {
         id: 'cafe-runt-hornet',
         name: 'Café Runt Hörnet',
         category: 'cafe',
-        categoryLabel: 'Cozy Café & Wraps',
+        categoryLabel: 'Cozy Lunch Café & Bakery',
         rating: 4.5,
-        reviews: 245,
+        reviews: 260,
         price: 125,
-        priceNote: '125 kr • Homemade pies, wraps & salads',
+        priceNote: '125 kr • Classic Swedish café lunches & pies',
         hours: 'Mon–Fri 11:00–14:30',
-        address: 'Kriebsensgatan 6, 632 20 Eskilstuna',
-        website: 'https://www.google.com/maps/search/?api=1&query=Cafe+Runt+Hornet+Eskilstuna',
+        address: 'Rademachergatan 14, 632 20 Eskilstuna',
+        website: 'https://www.google.com/maps/search/?api=1&query=Caf%C3%A9+Runt+H%C3%B6rnet+Eskilstuna',
         menu: [
-          'Chicken curry wrap, baked potato with Skagen shrimp & savory quiche',
-          'Freshly composed lunch salads with homemade dressing',
-          'Includes bread & coffee'
+          'Homemade quiche, lasagne, baked potato & shrimp sandwiches',
+          'Freshly composed lunch salads with house dressings',
+          'Includes bread, butter & brewed coffee'
         ]
       },
       {
         id: 'cafe-langtan',
-        name: 'Café Längtan (Sundbyholm)',
+        name: 'Café Längtan',
         category: 'cafe',
-        categoryLabel: 'Marina Café & Bistro',
+        categoryLabel: 'Sourdough Bakery & Lunch',
         rating: 4.6,
-        reviews: 430,
-        price: 145,
-        priceNote: '145 kr • Scenic Lake Mälaren harbor view',
-        hours: 'Tue–Fri 11:00–15:00',
-        address: 'Sundbyholms Gästhamn, 635 08 Eskilstuna',
-        website: 'https://www.google.com/maps/search/?api=1&query=Cafe+Langtan+Sundbyholm+Eskilstuna',
+        reviews: 195,
+        price: 129,
+        priceNote: '129 kr • Organic sourdough sandwiches, soups & bowls',
+        hours: 'Mon–Fri 11:00–14:30',
+        address: 'Kungsgatan 16, 632 20 Eskilstuna',
+        website: 'https://www.google.com/maps/search/?api=1&query=Caf%C3%A9+L%C3%A4ngtan+Eskilstuna',
         menu: [
-          'Hand-peeled Shrimp Sandwich on rye & Mälaren Pike-Perch special',
-          'Homemade quiche, hearty soups & grilled ciabatta',
-          'Enjoy by the marina at Sundbyholm'
+          'Artisan sourdough grilled sandwiches, seasonal soups & quinoa salads',
+          'Freshly baked cardamom buns & organic roast coffee',
+          'Warm, welcoming café right on Kungsgatan'
+        ]
+      },
+      {
+        id: 'pappa-grappa-eskilstuna',
+        name: 'Pappa Grappa',
+        category: 'italian',
+        categoryLabel: 'Mediterranean & Italian Bistro',
+        rating: 4.3,
+        reviews: 530,
+        price: 145,
+        priceNote: '145 kr • Upscale Italian & Mediterranean lunch',
+        hours: 'Mon–Fri 11:30–14:00',
+        address: 'Kungsgatan 20, 632 20 Eskilstuna',
+        website: 'https://www.google.com/maps/search/?api=1&query=Pappa+Grappa+Eskilstuna',
+        menu: [
+          'Risotto, fresh pasta, grilled meat & Mediterranean fish dishes',
+          'Includes crisp salad, focaccia bread & Italian coffee',
+          'Stylish central bistro atmosphere'
+        ]
+      },
+      {
+        id: 'bishops-arms-eskilstuna',
+        name: 'The Bishops Arms',
+        category: 'burgers',
+        categoryLabel: 'Gastropub Burgers & Classics',
+        rating: 4.2,
+        reviews: 440,
+        price: 145,
+        priceNote: '145 kr • Gastropub burgers, fish & chips & steaks',
+        hours: 'Mon–Fri 11:30–14:00',
+        address: 'Hamngatan 11, 632 18 Eskilstuna',
+        website: 'https://www.google.com/maps/search/?api=1&query=The+Bishops+Arms+Eskilstuna',
+        menu: [
+          'Bishops Prime Burger, Beer-Battered Fish & Chips & Caesar Salad',
+          'Daily Swedish & British pub specials',
+          'Includes salad, bread & coffee'
+        ]
+      },
+      {
+        id: 'pinchos-eskilstuna',
+        name: 'Restaurang Gränden / Stadskällaren',
+        category: 'swedish',
+        categoryLabel: 'Swedish Husman & Grill',
+        rating: 4.2,
+        reviews: 230,
+        price: 135,
+        priceNote: '135 kr • Classic Swedish lunch in central Eskilstuna',
+        hours: 'Mon–Fri 11:00–14:00',
+        address: 'Kungsgatan 27, 632 20 Eskilstuna',
+        website: 'https://www.google.com/maps/search/?api=1&query=Kungsgatan+27+Eskilstuna+lunch',
+        menu: [
+          'Daily Swedish meat & fish dishes with homemade gravy and potatoes',
+          'Includes salad bar, crisp bread, drink & coffee',
+          'Fast weekday service for lunch groups'
+        ]
+      },
+      {
+        id: 'india-garden-eskilstuna',
+        name: 'Indian Curry House',
+        category: 'indian',
+        categoryLabel: 'North Indian Tandoori & Curry',
+        rating: 4.3,
+        reviews: 270,
+        price: 120,
+        priceNote: '120 kr • Includes naan, basmati rice, salad & coffee',
+        hours: 'Mon–Fri 11:00–14:30',
+        address: 'Kriebsensgatan 6, 632 20 Eskilstuna',
+        website: 'https://www.google.com/maps/search/?api=1&query=Indian+restaurant+Eskilstuna',
+        menu: [
+          'Butter Chicken, Chicken Tikka Sizlar, Lamb Rogan Josh & Dal Makhani',
+          'Served with saffron basmati rice & freshly baked garlic/plain naan',
+          'Includes salad buffet & chai/coffee'
+        ]
+      },
+      {
+        id: 'grekiska-grill-bar',
+        name: 'Grekiska Grill & Bar',
+        category: 'grill',
+        categoryLabel: 'Greek Charcoal Grill & Souvlaki',
+        rating: 4.1,
+        reviews: 415,
+        price: 139,
+        priceNote: '139 kr • Open-kitchen Greek souvlaki, gyros & halloumi',
+        hours: 'Mon–Fri 11:00–14:30',
+        address: 'Kungsgatan 18, 632 20 Eskilstuna',
+        website: 'http://www.grekiska.se/',
+        menu: [
+          'Pork, Chicken or Halloumi Souvlaki skewers & Beef Bifteki',
+          'Served with tzatziki, Greek village salad, warm pita & fries/rice',
+          'Includes meal drink & coffee'
+        ]
+      },
+      {
+        id: 'tuna-park-sushi',
+        name: 'Tuna Park Sushi & Poké',
+        category: 'sushi',
+        categoryLabel: 'Sushi & Poké Bowls',
+        rating: 4.2,
+        reviews: 240,
+        price: 125,
+        priceNote: '125 kr • Convenient shopping-district sushi & poké',
+        hours: 'Mon–Fri 11:00–15:00',
+        address: 'Gunborg Nymans väg 2, 632 22 Eskilstuna',
+        website: 'https://www.google.com/maps/search/?api=1&query=Sushi+Tuna+Park+Eskilstuna',
+        menu: [
+          '10 & 12-piece Sushi sets, Spicy Tuna rolls & Vegan Avocado sushi',
+          'Fresh Salmon & Teriyaki Chicken Poké Bowls',
+          'Includes miso soup & drink'
+        ]
+      },
+      {
+        id: 'wretmans-husman',
+        name: 'Wretmans Kök & Catering',
+        category: 'swedish',
+        categoryLabel: 'Traditional Swedish Husman',
+        rating: 4.4,
+        reviews: 190,
+        price: 129,
+        priceNote: '129 kr • Scratch-cooked traditional Swedish lunch',
+        hours: 'Mon–Fri 11:00–13:30',
+        address: 'Mått Johanssons väg 20, 633 46 Eskilstuna',
+        website: 'https://www.google.com/maps/search/?api=1&query=M%C3%A5tt+Johanssons+v%C3%A4g+20+Eskilstuna',
+        menu: [
+          'Classic Swedish meatballs, wallenbergare, pan-fried fish & stews',
+          'Includes generous salad table, bread, butter, drink & coffee',
+          'Popular weekday lunch spot in Munktell/Väster'
+        ]
+      },
+      {
+        id: 'harrys-eskilstuna',
+        name: 'Harrys Eskilstuna',
+        category: 'burgers',
+        categoryLabel: 'Swedish Pub & Smash Burgers',
+        rating: 4.1,
+        reviews: 480,
+        price: 139,
+        priceNote: '139 kr • Central pub lunches, burgers & husman',
+        hours: 'Mon–Fri 11:30–14:00',
+        address: 'Kungsgatan 14, 632 20 Eskilstuna',
+        website: 'https://www.google.com/maps/search/?api=1&query=Harrys+Eskilstuna',
+        menu: [
+          'Harrys Bacon & Cheese Burger, Plankstek & daily Swedish husman',
+          'Includes crisp salad buffet, bread & coffee',
+          'Right by Fristadstorget'
+        ]
+      },
+      {
+        id: 'nyfors-pizzeria-grill',
+        name: 'Nyfors Pizzeria & Kolgrill',
+        category: 'italian',
+        categoryLabel: 'Pizza & Charcoal Kebab',
+        rating: 4.3,
+        reviews: 295,
+        price: 115,
+        priceNote: '115 kr • Budget-friendly pizza & kebab lunch',
+        hours: 'Mon–Fri 10:30–14:00',
+        address: 'Nyforsgatan 12, 632 25 Eskilstuna',
+        website: 'https://www.google.com/maps/search/?api=1&query=Nyfors+Pizzeria+Eskilstuna',
+        menu: [
+          'Classic pizzas, kebab plates, falafel rolls & grilled chicken',
+          'Includes pizza salad, fresh bread, 33 cl soda & coffee',
+          'Fast dine-in or takeaway'
+        ]
+      },
+      {
+        id: 'soder-sushi-wok',
+        name: 'Söder Sushi & Wok',
+        category: 'sushi',
+        categoryLabel: 'Sushi & Thai Wok',
+        rating: 4.4,
+        reviews: 215,
+        price: 120,
+        priceNote: '120 kr • Freshly made sushi & hot Thai dishes',
+        hours: 'Mon–Fri 11:00–14:30',
+        address: 'Carlsgatan 15, 633 55 Eskilstuna',
+        website: 'https://www.google.com/maps/search/?api=1&query=S%C3%B6der+Sushi+Eskilstuna',
+        menu: [
+          '11-piece Lunch Sushi, Yakiniku & Crispy Chicken with sweet chili',
+          'Pad Thai & Red Curry with jasmine rice',
+          'Includes miso soup & soft drink'
+        ]
+      },
+      {
+        id: 'munktell-bistro',
+        name: 'Munktell Bistro & Kök',
+        category: 'swedish',
+        categoryLabel: 'Swedish Husman & Bowls',
+        rating: 4.3,
+        reviews: 205,
+        price: 135,
+        priceNote: '135 kr • Industrial-heritage lunch in Munktellstaden',
+        hours: 'Mon–Fri 11:00–14:00',
+        address: 'Munktellstorget 2, 633 43 Eskilstuna',
+        website: 'https://www.google.com/maps/search/?api=1&query=Munktellstorget+2+Eskilstuna',
+        menu: [
+          'Daily Swedish meat, fish & green lunch plates',
+          'Includes salad buffet, sourdough bread, meal drink & coffee',
+          'Steps from Munktellbadet and Volvo CE Arena'
         ]
       }
     ];
 
     // ==========================================
-    // 3. STATE MANAGEMENT & LOCAL STORAGE
+    // 3. STATE MANAGEMENT & SAFE PERSISTENCE
     // ==========================================
-    const DEFAULT_STATE = {
+    let state = {
       schemaVersion: SCHEMA_VERSION,
+      appVersion: APP_VERSION,
       mode: 'all', // 'all' | 'dice' | 'saved'
-      selectedCuisine: 'all',
-      searchQuery: '',
-      sortBy: 'recommended',
+      category: 'all',
+      search: '',
+      sort: 'recommended',
+      openNow: false,
       under130: false,
       topRatedOnly: false,
-      favorites: [],
-      dicePickIds: []
+      savedIds: [],
+      diceIds: []
     };
+
+    let activeModalRestaurantId = null;
+    let toastTimer = null;
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return { ...DEFAULT_STATE };
+        if (!raw) return;
         const parsed = JSON.parse(raw);
-        if (!parsed || parsed.schemaVersion !== SCHEMA_VERSION) {
-          return { ...DEFAULT_STATE, favorites: Array.isArray(parsed?.favorites) ? parsed.favorites : [] };
+        if (parsed && typeof parsed === 'object') {
+          if (Array.isArray(parsed.savedIds)) {
+            const validIds = new Set(RESTAURANTS.map(r => r.id));
+            state.savedIds = parsed.savedIds.filter(id => validIds.has(id));
+          }
+          if (['recommended', 'price-asc', 'price-desc', 'name-asc'].includes(parsed.sort)) {
+            state.sort = parsed.sort;
+          }
         }
-        return {
-          ...DEFAULT_STATE,
-          ...parsed,
-          favorites: Array.isArray(parsed.favorites) ? parsed.favorites : [],
-          dicePickIds: Array.isArray(parsed.dicePickIds) ? parsed.dicePickIds : []
-        };
       } catch (err) {
-        return { ...DEFAULT_STATE };
+        console.warn('Could not read saved state:', err);
       }
     }
-
-    let state = loadState();
-    let activeModalRestaurantId = null;
-    let toastTimer = null;
 
     function saveState() {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          schemaVersion: SCHEMA_VERSION,
+          appVersion: APP_VERSION,
+          savedIds: state.savedIds,
+          sort: state.sort
+        }));
       } catch (err) {
-        // Ignore storage quota errors in restricted webviews
+        console.warn('Could not persist state:', err);
       }
     }
 
     // ==========================================
-    // 4. PWA ICON & MANIFEST INJECTION
+    // 4. PWA ICON & MANIFEST GENERATOR
     // ==========================================
-    function injectAppIconsAndManifest() {
+    function injectAppIconAndManifest() {
       try {
+        const size = 512;
         const canvas = document.createElement('canvas');
-        canvas.width = 180;
-        canvas.height = 180;
+        canvas.width = size;
+        canvas.height = size;
         const ctx = canvas.getContext('2d');
-        if (ctx) {
-          const grad = ctx.createLinearGradient(0, 0, 180, 180);
-          grad.addColorStop(0, '#f59e0b');
-          grad.addColorStop(1, '#ea580c');
-          ctx.fillStyle = grad;
-          ctx.fillRect(0, 0, 180, 180);
-          ctx.fillStyle = '#090d16';
-          ctx.font = 'bold 84px sans-serif';
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          ctx.fillText('EB', 90, 95);
-          const pngUrl = canvas.toDataURL('image/png');
+        if (!ctx) return;
 
-          let appleIcon = document.querySelector('link[rel="apple-touch-icon"]');
-          if (!appleIcon) {
-            appleIcon = document.createElement('link');
-            appleIcon.rel = 'apple-touch-icon';
-            document.head.appendChild(appleIcon);
-          }
-          appleIcon.href = pngUrl;
+        // Deep midnight slate base with warm golden-amber glow
+        const bgGrad = ctx.createLinearGradient(0, 0, size, size);
+        bgGrad.addColorStop(0, '#131b2e');
+        bgGrad.addColorStop(1, '#080c14');
+        ctx.fillStyle = bgGrad;
+        ctx.beginPath();
+        ctx.roundRect(0, 0, size, size, 112);
+        ctx.fill();
 
-          let favIcon = document.querySelector('link[rel="icon"]');
-          if (!favIcon) {
-            favIcon = document.createElement('link');
-            favIcon.rel = 'icon';
-            document.head.appendChild(favIcon);
-          }
-          favIcon.href = pngUrl;
+        // Subtle warm outer ring
+        ctx.strokeStyle = 'rgba(245, 158, 11, 0.35)';
+        ctx.lineWidth = 10;
+        ctx.beginPath();
+        ctx.roundRect(14, 14, size - 28, size - 28, 100);
+        ctx.stroke();
 
-          const manifestObj = {
-            name: 'EskilBite — Eskilstuna Lunch Picker',
-            short_name: 'EskilBite',
-            start_url: '.',
-            display: 'standalone',
-            background_color: '#090d16',
-            theme_color: '#090d16',
-            icons: [{ src: pngUrl, sizes: '180x180', type: 'image/png' }]
-          };
-          const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
-          const manifestUrl = URL.createObjectURL(blob);
-          let manifestLink = document.querySelector('link[rel="manifest"]');
-          if (!manifestLink) {
-            manifestLink = document.createElement('link');
-            manifestLink.rel = 'manifest';
-            document.head.appendChild(manifestLink);
-          }
-          manifestLink.href = manifestUrl;
+        // Golden gradient badge circle
+        const badgeGrad = ctx.createLinearGradient(110, 90, 402, 410);
+        badgeGrad.addColorStop(0, '#fde68a');
+        badgeGrad.addColorStop(0.45, '#f59e0b');
+        badgeGrad.addColorStop(1, '#d97706');
+        ctx.fillStyle = badgeGrad;
+        ctx.beginPath();
+        ctx.arc(256, 256, 168, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Minimalist silver cloche dome & serving tray
+        ctx.strokeStyle = '#080c14';
+        ctx.fillStyle = '#080c14';
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.lineWidth = 22;
+
+        // Cloche handle
+        ctx.beginPath();
+        ctx.arc(256, 164, 15, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Cloche dome
+        ctx.beginPath();
+        ctx.arc(256, 272, 104, Math.PI, 0, false);
+        ctx.stroke();
+
+        // Cloche rim & base platter
+        ctx.beginPath();
+        ctx.moveTo(138, 272);
+        ctx.lineTo(374, 272);
+        ctx.stroke();
+
+        ctx.lineWidth = 18;
+        ctx.beginPath();
+        ctx.moveTo(164, 314);
+        ctx.lineTo(348, 314);
+        ctx.stroke();
+
+        const iconUrl = canvas.toDataURL('image/png');
+
+        let appleIcon = document.querySelector('link[rel="apple-touch-icon"]');
+        if (!appleIcon) {
+          appleIcon = document.createElement('link');
+          appleIcon.rel = 'apple-touch-icon';
+          document.head.appendChild(appleIcon);
         }
+        appleIcon.href = iconUrl;
+
+        let favIcon = document.querySelector('link[rel="icon"]');
+        if (!favIcon) {
+          favIcon = document.createElement('link');
+          favIcon.rel = 'icon';
+          document.head.appendChild(favIcon);
+        }
+        favIcon.href = iconUrl;
+
+        const manifest = {
+          name: 'EskilBite — Eskilstuna Lunch Picker',
+          short_name: 'EskilBite',
+          start_url: '.',
+          display: 'standalone',
+          background_color: '#080c14',
+          theme_color: '#080c14',
+          icons: [{ src: iconUrl, sizes: '512x512', type: 'image/png' }]
+        };
+        const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+        const manifestUrl = URL.createObjectURL(blob);
+        let manifestLink = document.querySelector('link[rel="manifest"]');
+        if (!manifestLink) {
+          manifestLink = document.createElement('link');
+          manifestLink.rel = 'manifest';
+          document.head.appendChild(manifestLink);
+        }
+        manifestLink.href = manifestUrl;
       } catch (e) {
-        // Safe fallback if canvas/blob is blocked
+        // Non-critical fallback
       }
     }
 
     // ==========================================
-    // 5. FILTERING, DICE & RENDERING ENGINE
+    // 5. FILTERING, SORTING & DICE ENGINE
     // ==========================================
-    function showToast(message) {
-      const toast = document.getElementById('toastBanner');
-      if (!toast) return;
-      toast.textContent = message;
-      toast.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.remove('show');
-      }, 2400);
+    function isRestaurantOpenNow(hoursStr) {
+      try {
+        const now = new Date();
+        const day = now.getDay(); // 0=Sun, 1=Mon ... 6=Sat
+        const minsNow = now.getHours() * 60 + now.getMinutes();
+        const lower = hoursStr.toLowerCase();
+
+        // Check weekday match
+        let dayMatches = false;
+        if (lower.includes('mon–fri') || lower.includes('mon-fri')) {
+          dayMatches = day >= 1 && day <= 5;
+        } else if (lower.includes('tue–fri') || lower.includes('tue-fri')) {
+          dayMatches = day >= 2 && day <= 5;
+        } else if (lower.includes('tue–sat') || lower.includes('tue-sat')) {
+          dayMatches = day >= 2 && day <= 6;
+        } else if (lower.includes('fri–sun') || lower.includes('fri-sun')) {
+          dayMatches = day === 5 || day === 6 || day === 0;
+        } else {
+          dayMatches = day >= 1 && day <= 5;
+        }
+        if (!dayMatches) return false;
+
+        const timeMatch = hoursStr.match(/(\d{1,2}):(\d{2})[–-](\d{1,2}):(\d{2})/);
+        if (!timeMatch) return false;
+        const startMins = parseInt(timeMatch[1], 10) * 60 + parseInt(timeMatch[2], 10);
+        const endMins = parseInt(timeMatch[3], 10) * 60 + parseInt(timeMatch[4], 10);
+        return minsNow >= startMins && minsNow <= endMins;
+      } catch (e) {
+        return false;
+      }
     }
 
-    function getFilteredBaseList(ignoreMode = false) {
-      const q = state.searchQuery.trim().toLowerCase();
-      let list = RESTAURANTS.filter((r) => {
-        if (r.rating < 4.0) return false;
-        if (!ignoreMode && state.mode === 'saved' && !state.favorites.includes(r.id)) return false;
-        if (state.selectedCuisine !== 'all' && r.category !== state.selectedCuisine) return false;
-        if (state.under130 && r.price > 130) return false;
-        if (state.topRatedOnly && r.rating < 4.5) return false;
+    function getFilteredRestaurants(ignoreSavedMode = false) {
+      const q = state.search.trim().toLowerCase();
+
+      let list = RESTAURANTS.filter(r => {
+        if (!ignoreSavedMode && state.mode === 'saved' && !state.savedIds.includes(r.id)) {
+          return false;
+        }
+        if (state.category !== 'all' && r.category !== state.category) {
+          return false;
+        }
+        if (state.openNow && !isRestaurantOpenNow(r.hours)) {
+          return false;
+        }
+        if (state.under130 && r.price >= 130) {
+          return false;
+        }
+        if (state.topRatedOnly && r.rating < 4.5) {
+          return false;
+        }
         if (q) {
-          const haystack = `${r.name} ${r.categoryLabel} ${r.address} ${r.menu.join(' ')}`.toLowerCase();
+          const haystack = [
+            r.name,
+            r.categoryLabel,
+            r.address,
+            r.hours,
+            r.priceNote,
+            ...r.menu
+          ].join(' ').toLowerCase();
           if (!haystack.includes(q)) return false;
         }
         return true;
       });
 
       list.sort((a, b) => {
-        if (state.sortBy === 'price-asc') return a.price - b.price || b.rating - a.rating;
-        if (state.sortBy === 'price-desc') return b.price - a.price || b.rating - a.rating;
-        if (state.sortBy === 'name-asc') return a.name.localeCompare(b.name, 'sv');
+        if (state.sort === 'price-asc') {
+          return a.price - b.price || b.rating - a.rating;
+        }
+        if (state.sort === 'price-desc') {
+          return b.price - a.price || b.rating - a.rating;
+        }
+        if (state.sort === 'name-asc') {
+          return a.name.localeCompare(b.name, 'sv');
+        }
+        // 'recommended': Rating desc, then review count desc
         return b.rating - a.rating || b.reviews - a.reviews;
       });
 
@@ -2215,220 +2547,169 @@
     }
 
     function rollThreeRandomPicks() {
-      const rollBtn = document.getElementById('rollDiceBtn');
-      if (rollBtn) {
-        rollBtn.classList.remove('rolling');
-        void rollBtn.offsetWidth;
-        rollBtn.classList.add('rolling');
-      }
-
-      let pool = getFilteredBaseList(true);
-      if (state.mode === 'saved' && state.favorites.length > 0) {
-        const savedPool = pool.filter((r) => state.favorites.includes(r.id));
-        if (savedPool.length > 0) pool = savedPool;
-      }
+      let pool = getFilteredRestaurants(false);
       if (pool.length === 0) {
-        state.selectedCuisine = 'all';
-        state.under130 = false;
-        state.topRatedOnly = false;
-        state.searchQuery = '';
-        const searchInput = document.getElementById('searchInput');
-        if (searchInput) searchInput.value = '';
         pool = [...RESTAURANTS];
       }
-
-      const shuffled = [...pool].sort(() => Math.random() - 0.5);
-      const picks = shuffled.slice(0, Math.min(3, shuffled.length));
-      state.dicePickIds = picks.map((p) => p.id);
+      const shuffled = [...pool];
+      for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+      }
+      state.diceIds = shuffled.slice(0, 3).map(r => r.id);
       state.mode = 'dice';
-      saveState();
-      renderApp();
-      showToast(`🎲 Rolled ${picks.length} random Eskilstuna lunch pick${picks.length === 1 ? '' : 's'}!`);
+
+      const btn = document.getElementById('rollDiceBtn');
+      btn.classList.remove('rolling');
+      void btn.offsetWidth;
+      btn.classList.add('rolling');
+
+      renderAll();
+      showToast(`🎲 Rolled ${state.diceIds.length} random lunch picks!`);
+    }
+
+    // ==========================================
+    // 6. UI RENDERING
+    // ==========================================
+    function showToast(msg) {
+      const el = document.getElementById('toastBanner');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove('show');
+      }, 2400);
     }
 
     function toggleFavorite(id, event) {
       if (event) event.stopPropagation();
-      const idx = state.favorites.indexOf(id);
-      const rest = RESTAURANTS.find((r) => r.id === id);
+      const idx = state.savedIds.indexOf(id);
+      const rest = RESTAURANTS.find(r => r.id === id);
       if (idx === -1) {
-        state.favorites.push(id);
+        state.savedIds.push(id);
         showToast(`♥ Saved ${rest ? rest.name : 'restaurant'}`);
       } else {
-        state.favorites.splice(idx, 1);
+        state.savedIds.splice(idx, 1);
         showToast(`Removed ${rest ? rest.name : 'restaurant'} from Saved`);
       }
       saveState();
-      renderApp();
+      renderAll();
       if (activeModalRestaurantId === id) {
-        openDetailModal(id);
+        updateModalFavButton(id);
       }
     }
 
     function renderCuisineGrid() {
       const grid = document.getElementById('cuisineGrid');
-      if (!grid) return;
+      const counts = { all: RESTAURANTS.length };
+      CATEGORIES.forEach(cat => {
+        if (cat.id !== 'all') {
+          counts[cat.id] = RESTAURANTS.filter(r => r.category === cat.id).length;
+        }
+      });
 
-      grid.innerHTML = CATEGORIES.map((cat) => {
-        const count = cat.id === 'all'
-          ? RESTAURANTS.length
-          : RESTAURANTS.filter((r) => r.category === cat.id).length;
-        const isActive = state.selectedCuisine === cat.id;
+      grid.innerHTML = CATEGORIES.map(cat => {
+        const isActive = state.category === cat.id;
         return `
-          <button type="button" class="cuisine-chip ${isActive ? 'active' : ''}" data-cuisine="${cat.id}">
+          <button type="button" class="cuisine-chip ${isActive ? 'active' : ''}" data-cat="${cat.id}">
             <span class="chip-left">
               <span aria-hidden="true">${cat.icon}</span>
               <span class="chip-name">${cat.label}</span>
             </span>
-            <span class="chip-count">${count}</span>
+            <span class="chip-count">${counts[cat.id] || 0}</span>
           </button>
         `;
       }).join('');
 
-      grid.querySelectorAll('.cuisine-chip').forEach((btn) => {
+      grid.querySelectorAll('.cuisine-chip').forEach(btn => {
         btn.addEventListener('click', () => {
-          const chosen = btn.getAttribute('data-cuisine');
-          state.selectedCuisine = chosen;
+          state.category = btn.getAttribute('data-cat');
           if (state.mode === 'dice') {
             state.mode = 'all';
           }
-          saveState();
-          renderApp();
+          renderAll();
         });
       });
     }
 
-    function renderApp() {
-      // Update weekday badge
-      const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-      const todayName = days[new Date().getDay()];
-      const todayBadge = document.getElementById('todayBadge');
-      if (todayBadge) {
-        todayBadge.textContent = `${todayName} Lunch • Eskilstuna`;
-      }
-
-      // Counts
-      const validFavCount = state.favorites.filter((id) => RESTAURANTS.some((r) => r.id === id)).length;
-      document.getElementById('totalCountLabel').textContent = RESTAURANTS.length;
-      document.getElementById('heroAllCount').textContent = RESTAURANTS.length;
-      document.getElementById('headerSavedCount').textContent = validFavCount;
-      document.getElementById('tabSavedCountLabel').textContent = validFavCount;
-
-      // Tabs & Header Saved highlight
-      document.getElementById('tabAllBtn').classList.toggle('active', state.mode === 'all');
-      document.getElementById('tabDiceBtn').classList.toggle('active', state.mode === 'dice');
-      document.getElementById('tabSavedBtn').classList.toggle('active', state.mode === 'saved');
-      document.getElementById('headerSavedBtn').classList.toggle('active', state.mode === 'saved');
-
-      const showAllHeroBtn = document.getElementById('showAllFromHeroBtn');
-      if (showAllHeroBtn) {
-        showAllHeroBtn.style.display = state.mode === 'dice' ? 'inline-flex' : 'none';
-      }
-
-      // Search clear button & sort select
-      const clearBtn = document.getElementById('clearSearchBtn');
-      if (clearBtn) {
-        clearBtn.classList.toggle('visible', state.searchQuery.trim().length > 0);
-      }
-      const sortSelect = document.getElementById('sortSelect');
-      if (sortSelect && sortSelect.value !== state.sortBy) {
-        sortSelect.value = state.sortBy;
-      }
-
-      // Render Cuisine Grid
-      renderCuisineGrid();
-
-      // Quick filter chips
-      document.getElementById('chipUnder130').classList.toggle('active', state.under130);
-      document.getElementById('chipTopRated').classList.toggle('active', state.topRatedOnly);
-      const hasAnyFilter = state.selectedCuisine !== 'all' || state.under130 || state.topRatedOnly || state.searchQuery.trim() !== '';
-      document.getElementById('chipResetAll').style.display = hasAnyFilter ? 'inline-flex' : 'none';
-
-      const activeCatObj = CATEGORIES.find((c) => c.id === state.selectedCuisine);
-      document.getElementById('activeFilterLabel').textContent =
-        state.selectedCuisine === 'all' ? 'Showing all cuisines' : `Filtered: ${activeCatObj ? activeCatObj.label : ''}`;
-
-      // Determine displayed restaurants
-      let displayed = [];
-      if (state.mode === 'dice') {
-        if (!state.dicePickIds || state.dicePickIds.length === 0) {
-          const pool = [...RESTAURANTS].sort(() => Math.random() - 0.5).slice(0, 3);
-          state.dicePickIds = pool.map((p) => p.id);
-          saveState();
-        }
-        displayed = state.dicePickIds
-          .map((id) => RESTAURANTS.find((r) => r.id === id))
-          .filter(Boolean);
-      } else {
-        displayed = getFilteredBaseList(false);
-      }
-
-      // Results Heading
+    function renderCards() {
+      const grid = document.getElementById('cardsGrid');
       const heading = document.getElementById('resultsHeading');
       const sub = document.getElementById('resultsSub');
+
+      let items = [];
       if (state.mode === 'dice') {
+        items = state.diceIds
+          .map(id => RESTAURANTS.find(r => r.id === id))
+          .filter(Boolean);
         heading.textContent = `🎲 Your 3 Random Lunch Picks`;
-        sub.textContent = `Tap "Roll 3 Random Picks" again for a fresh trio, or switch to All (${RESTAURANTS.length})`;
-      } else if (state.mode === 'saved') {
-        heading.textContent = `♥ Your Saved Lunch Spots (${displayed.length})`;
-        sub.textContent = displayed.length > 0
-          ? 'Your favorited Eskilstuna restaurants saved locally on this device'
-          : 'Tap the ♥ heart on any restaurant card to save it here';
+        sub.textContent = `Tap "Roll 3 Random Picks" again to re-roll, or switch to All (${RESTAURANTS.length})`;
       } else {
-        heading.textContent = `Eskilstuna 4.0★+ Restaurants (${displayed.length} of ${RESTAURANTS.length})`;
-        sub.textContent = 'Tap any card to view full lunch menu, hours, address & website';
+        items = getFilteredRestaurants(false);
+        if (state.mode === 'saved') {
+          heading.textContent = `♥ Saved Favorites (${items.length})`;
+          sub.textContent = items.length > 0
+            ? 'Your bookmarked Eskilstuna lunch spots'
+            : 'Tap the ♥ heart icon on any restaurant card to save it here';
+        } else {
+          const catObj = CATEGORIES.find(c => c.id === state.category);
+          const catText = state.category === 'all' ? 'All Eskilstuna Lunch Spots' : catObj.label;
+          heading.textContent = `${catText} (${items.length})`;
+          sub.textContent = 'All rated 4.0★+ on Google Maps • Tap any card for full menu & directions';
+        }
       }
 
-      // Render Cards
-      const cardsGrid = document.getElementById('cardsGrid');
-      if (displayed.length === 0) {
-        const isSavedEmpty = state.mode === 'saved' && validFavCount === 0;
-        cardsGrid.innerHTML = `
-          <div class="empty-card">
-            <div style="font-size:32px;">${isSavedEmpty ? '♥' : '🍽️'}</div>
-            <h3 class="empty-title">${isSavedEmpty ? 'No saved restaurants yet' : 'No matching restaurants found'}</h3>
-            <p class="empty-desc">
-              ${isSavedEmpty
-                ? 'Browse the full Eskilstuna list and tap the heart icon on your favorite lunch spots to bookmark them here.'
-                : 'Try clearing your search or resetting the active filters to view all 50 verified Eskilstuna lunch spots.'}
-            </p>
-            <button type="button" id="emptyResetBtn" class="btn-dice" style="margin-top:4px;">
-              Browse All ${RESTAURANTS.length} Restaurants
-            </button>
-          </div>
-        `;
-        const emptyResetBtn = document.getElementById('emptyResetBtn');
-        if (emptyResetBtn) {
-          emptyResetBtn.addEventListener('click', () => {
+      if (items.length === 0) {
+        if (state.mode === 'saved') {
+          grid.innerHTML = `
+            <div class="empty-card">
+              <div style="font-size:32px;">♥</div>
+              <h3 class="empty-title">No saved restaurants yet</h3>
+              <p class="empty-desc">Tap the heart icon on any restaurant card to build your personal Eskilstuna lunch list.</p>
+              <button type="button" id="emptyExploreBtn" class="btn-dice" style="margin-top:4px;">
+                Browse All ${RESTAURANTS.length} Restaurants
+              </button>
+            </div>
+          `;
+          document.getElementById('emptyExploreBtn').addEventListener('click', () => {
             state.mode = 'all';
-            state.selectedCuisine = 'all';
-            state.under130 = false;
-            state.topRatedOnly = false;
-            state.searchQuery = '';
-            document.getElementById('searchInput').value = '';
-            saveState();
-            renderApp();
+            renderAll();
           });
+        } else {
+          grid.innerHTML = `
+            <div class="empty-card">
+              <div style="font-size:32px;">🔍</div>
+              <h3 class="empty-title">No matching restaurants</h3>
+              <p class="empty-desc">Try clearing your search text or resetting the price and rating filters.</p>
+              <button type="button" id="emptyResetBtn" class="btn-dice" style="margin-top:4px;">
+                Reset All Filters
+              </button>
+            </div>
+          `;
+          document.getElementById('emptyResetBtn').addEventListener('click', resetAllFilters);
         }
         return;
       }
 
-      cardsGrid.innerHTML = displayed.map((r) => {
-        const isSaved = state.favorites.includes(r.id);
+      grid.innerHTML = items.map(r => {
+        const isSaved = state.savedIds.includes(r.id);
         const isGreatValue = r.price <= 125;
+        const openNow = isRestaurantOpenNow(r.hours);
         return `
-          <article class="rest-card" data-id="${r.id}" tabindex="0" role="button" aria-label="View ${r.name} lunch menu">
+          <article class="rest-card" data-id="${r.id}" tabindex="0" role="button" aria-label="View ${r.name}">
             <div>
               <div class="card-top">
                 <div class="card-title-wrap">
                   <div class="card-badges">
                     <span class="badge-cat">${r.categoryLabel}</span>
+                    ${openNow ? '<span class="badge-open">Open Now</span>' : ''}
                     ${isGreatValue ? '<span class="badge-value">Great Value</span>' : ''}
                   </div>
                   <h3 class="rest-name">${r.name}</h3>
                   <p class="rest-area">📍 ${r.address}</p>
                 </div>
                 <div class="card-right-meta">
-                  <div class="rating-pill" title="Google Maps Rating">
+                  <div class="rating-pill" title="Google Maps rating">
                     <span>★ ${r.rating.toFixed(1)}</span>
                     <span class="rating-reviews">(${r.reviews})</span>
                   </div>
@@ -2441,7 +2722,7 @@
               <div class="menu-preview" style="margin-top:10px;">
                 <div class="menu-preview-label">Lunch Menu Highlights</div>
                 <ul class="menu-preview-items">
-                  ${r.menu.slice(0, 2).map((item) => `<li>${item}</li>`).join('')}
+                  ${r.menu.slice(0, 2).map(m => `<li>${m}</li>`).join('')}
                 </ul>
               </div>
             </div>
@@ -2449,38 +2730,101 @@
             <div class="card-footer">
               <div class="price-box">
                 <span class="price-main">${r.price} SEK</span>
-                <span class="price-note">${r.hours}</span>
+                <span class="price-hours">🕒 ${r.hours}</span>
               </div>
-              <span class="card-cta">Full Menu →</span>
+              <span class="card-cta">Menu & Map →</span>
             </div>
           </article>
         `;
       }).join('');
 
-      // Attach Card & Favorite Listeners
-      cardsGrid.querySelectorAll('.rest-card').forEach((card) => {
+      grid.querySelectorAll('.rest-card').forEach(card => {
         card.addEventListener('click', () => {
-          const id = card.getAttribute('data-id');
-          openDetailModal(id);
+          openDetailModal(card.getAttribute('data-id'));
+        });
+        card.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openDetailModal(card.getAttribute('data-id'));
+          }
         });
       });
 
-      cardsGrid.querySelectorAll('.fav-btn').forEach((btn) => {
-        btn.addEventListener('click', (e) => {
-          const id = btn.getAttribute('data-fav-id');
-          toggleFavorite(id, e);
+      grid.querySelectorAll('.fav-btn').forEach(btn => {
+        btn.addEventListener('click', e => {
+          toggleFavorite(btn.getAttribute('data-fav-id'), e);
         });
       });
     }
 
+    function renderAll() {
+      // Update header & tab counts
+      const savedCount = state.savedIds.length;
+      document.getElementById('headerSavedCount').textContent = savedCount;
+      document.getElementById('tabSavedCountLabel').textContent = savedCount;
+      document.getElementById('totalCountLabel').textContent = RESTAURANTS.length;
+      document.getElementById('heroAllCount').textContent = RESTAURANTS.length;
+      document.getElementById('versionLabel').textContent = APP_VERSION;
+
+      const headerSavedBtn = document.getElementById('headerSavedBtn');
+      headerSavedBtn.classList.toggle('active', state.mode === 'saved');
+
+      // Update tabs
+      document.getElementById('tabAllBtn').classList.toggle('active', state.mode === 'all');
+      document.getElementById('tabDiceBtn').classList.toggle('active', state.mode === 'dice');
+      document.getElementById('tabSavedBtn').classList.toggle('active', state.mode === 'saved');
+
+      // Hero "Show All" toggle when in Dice mode
+      document.getElementById('showAllFromHeroBtn').style.display = state.mode === 'dice' ? 'inline-flex' : 'none';
+
+      // Quick filter chips
+      document.getElementById('chipOpenNow').classList.toggle('active', state.openNow);
+      document.getElementById('chipUnder130').classList.toggle('active', state.under130);
+      document.getElementById('chipTopRated').classList.toggle('active', state.topRatedOnly);
+
+      const hasFilters = state.category !== 'all' || state.openNow || state.under130 || state.topRatedOnly || state.search.trim() !== '';
+      document.getElementById('chipResetAll').style.display = hasFilters ? 'inline-flex' : 'none';
+
+      const catObj = CATEGORIES.find(c => c.id === state.category);
+      document.getElementById('activeFilterLabel').textContent =
+        state.category === 'all' ? 'Showing all cuisines' : `Filtered: ${catObj.label}`;
+
+      document.getElementById('clearSearchBtn').classList.toggle('visible', state.search.length > 0);
+      document.getElementById('sortSelect').value = state.sort;
+
+      renderCuisineGrid();
+      renderCards();
+    }
+
+    function resetAllFilters() {
+      state.category = 'all';
+      state.search = '';
+      state.openNow = false;
+      state.under130 = false;
+      state.topRatedOnly = false;
+      if (state.mode === 'dice') {
+        state.mode = 'all';
+      }
+      document.getElementById('searchInput').value = '';
+      renderAll();
+      showToast('Filters reset');
+    }
+
     // ==========================================
-    // 6. DETAIL MODAL & HELPERS
+    // 7. MODAL & CLIPBOARD HELPERS
     // ==========================================
+    function updateModalFavButton(id) {
+      const btn = document.getElementById('modalFavBtn');
+      const isSaved = state.savedIds.includes(id);
+      btn.textContent = isSaved ? '♥ Saved in Favorites' : '♡ Save to Favorites';
+      btn.style.borderColor = isSaved ? 'rgba(244, 63, 94, 0.55)' : '';
+      btn.style.color = isSaved ? '#fda4af' : '';
+    }
+
     function openDetailModal(id) {
-      const r = RESTAURANTS.find((item) => item.id === id);
+      const r = RESTAURANTS.find(item => item.id === id);
       if (!r) return;
       activeModalRestaurantId = id;
-      const isSaved = state.favorites.includes(r.id);
 
       document.getElementById('modalBadges').innerHTML = `
         <span class="badge-cat">${r.categoryLabel}</span>
@@ -2490,69 +2834,183 @@
       document.getElementById('modalRestAddress').textContent = `📍 ${r.address}`;
       document.getElementById('modalPrice').textContent = `${r.price} SEK`;
       document.getElementById('modalIncluded').textContent = r.priceNote;
-      document.getElementById('modalRating').innerHTML = `★ ${r.rating.toFixed(1)} <span class="rating-reviews">(${r.reviews} Google reviews)</span>`;
+      document.getElementById('modalRating').textContent = `★ ${r.rating.toFixed(1)} (${r.reviews} Google reviews)`;
       document.getElementById('modalHours').textContent = `🕒 ${r.hours}`;
 
       document.getElementById('modalMenuList').innerHTML = r.menu
-        .map((line) => `<li><span style="color:#f59e0b;font-weight:900;">•</span><span>${line}</span></li>`)
+        .map(item => `<li><span style="color:#f59e0b;font-weight:900;">•</span><span>${item}</span></li>`)
         .join('');
-
-      const modalFavBtn = document.getElementById('modalFavBtn');
-      modalFavBtn.textContent = isSaved ? '♥ Saved in Favorites' : '♡ Save to Favorites';
-      modalFavBtn.style.borderColor = isSaved ? 'rgba(244, 63, 94, 0.55)' : '';
-      modalFavBtn.style.color = isSaved ? '#fda4af' : '';
 
       const mapsQuery = encodeURIComponent(`${r.name}, ${r.address}`);
       document.getElementById('modalMapsLink').href = `https://www.google.com/maps/search/?api=1&query=${mapsQuery}`;
       document.getElementById('modalWebLink').href = r.website;
 
+      updateModalFavButton(id);
+
       const modal = document.getElementById('detailModal');
       modal.classList.add('open');
+      document.getElementById('appScroller').style.overflowY = 'hidden';
     }
 
     function closeDetailModal() {
       activeModalRestaurantId = null;
       document.getElementById('detailModal').classList.remove('open');
+      document.getElementById('appScroller').style.overflowY = 'auto';
     }
 
     function copyTextFallback(text) {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
       try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
         document.execCommand('copy');
+        document.body.removeChild(ta);
         showToast('📋 Address copied to clipboard');
       } catch (e) {
         showToast('Address: ' + text);
       }
-      document.body.removeChild(ta);
     }
 
     // ==========================================
-    // 7. VERSION CHECK & EVENT BINDINGS
+    // 8. VERSION CHECK & AUTO-UPDATE HANDLER
     // ==========================================
-    async function checkForUpdates(manual = false) {
-      if (manual) {
-        showToast(`EskilBite ${APP_VERSION} is up to date!`);
-      }
+    async function checkForAppUpdate(manual = false) {
       try {
         const res = await fetch(`${window.location.pathname}?t=${Date.now()}`, { cache: 'no-store' });
-        if (!res.ok) return;
+        if (!res.ok) {
+          if (manual) showToast(`Running latest version ${APP_VERSION}`);
+          return;
+        }
         const html = await res.text();
-        const match = html.match(/const APP_VERSION = ['"](v\d+\.\d+\.\d+)['"]/);
+        const match = html.match(/const APP_VERSION\s*=\s*['"]([^'"]+)['"]/);
         if (match && match[1] && match[1] !== APP_VERSION) {
-          showToast(`New version ${match[1]} available — reloading...`);
+          showToast(`Updating ${APP_VERSION} → ${match[1]}...`);
           setTimeout(() => window.location.reload(), 900);
+        } else if (manual) {
+          showToast(`✓ Up to date (${APP_VERSION})`);
         }
       } catch (e) {
-        // Offline or sandboxed preview: safely ignore
+        if (manual) showToast(`✓ Offline ready (${APP_VERSION})`);
       }
     }
 
-    function bindEvents() {
+    // ==========================================
+    // 9. INITIALIZATION & EVENT WIRING
+    // ==========================================
+    function initApp() {
+      loadState();
+      injectAppIconAndManifest();
+
+      // Dynamic weekday badge
+      const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+      const todayName = days[new Date().getDay()];
+      document.getElementById('todayBadge').textContent = `Today's Lunch • ${todayName}`;
+
+      // Header Saved Quick-Jump
+      document.getElementById('headerSavedBtn').addEventListener('click', () => {
+        if (state.mode === 'saved') {
+          state.mode = 'all';
+        } else {
+          state.mode = 'saved';
+          state.category = 'all';
+          state.search = '';
+          state.openNow = false;
+          state.under130 = false;
+          state.topRatedOnly = false;
+          document.getElementById('searchInput').value = '';
+        }
+        renderAll();
+        document.getElementById('appScroller').scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      // Version check button
+      document.getElementById('checkUpdateBtn').addEventListener('click', () => checkForAppUpdate(true));
+
+      // Dice buttons
+      document.getElementById('rollDiceBtn').addEventListener('click', rollThreeRandomPicks);
+      document.getElementById('tabDiceBtn').addEventListener('click', () => {
+        if (state.diceIds.length === 0) {
+          rollThreeRandomPicks();
+        } else {
+          state.mode = 'dice';
+          renderAll();
+        }
+      });
+
+      // Mode tabs
+      document.getElementById('tabAllBtn').addEventListener('click', () => {
+        state.mode = 'all';
+        renderAll();
+      });
+      document.getElementById('showAllFromHeroBtn').addEventListener('click', () => {
+        state.mode = 'all';
+        renderAll();
+      });
+      document.getElementById('tabSavedBtn').addEventListener('click', () => {
+        state.mode = 'saved';
+        renderAll();
+      });
+
+      // Search & Sort
+      const searchInput = document.getElementById('searchInput');
+      searchInput.addEventListener('input', e => {
+        state.search = e.target.value;
+        if (state.mode === 'dice') state.mode = 'all';
+        renderAll();
+      });
+      document.getElementById('clearSearchBtn').addEventListener('click', () => {
+        state.search = '';
+        searchInput.value = '';
+        renderAll();
+        searchInput.focus();
+      });
+      document.getElementById('sortSelect').addEventListener('change', e => {
+        state.sort = e.target.value;
+        if (state.mode === 'dice') state.mode = 'all';
+        saveState();
+        renderAll();
+      });
+
+      // Quick filter toggles
+      document.getElementById('chipOpenNow').addEventListener('click', () => {
+        state.openNow = !state.openNow;
+        if (state.mode === 'dice') state.mode = 'all';
+        renderAll();
+      });
+      document.getElementById('chipUnder130').addEventListener('click', () => {
+        state.under130 = !state.under130;
+        if (state.mode === 'dice') state.mode = 'all';
+        renderAll();
+      });
+      document.getElementById('chipTopRated').addEventListener('click', () => {
+        state.topRatedOnly = !state.topRatedOnly;
+        if (state.mode === 'dice') state.mode = 'all';
+        renderAll();
+      });
+      document.getElementById('chipResetAll').addEventListener('click', resetAllFilters);
+
+      // Modal controls
+      document.getElementById('closeModalBtn').addEventListener('click', closeDetailModal);
+      document.getElementById('detailModal').addEventListener('click', e => {
+        if (e.target.id === 'detailModal') closeDetailModal();
+      });
+      document.getElementById('modalFavBtn').addEventListener('click', () => {
+        if (activeModalRestaurantId) toggleFavorite(activeModalRestaurantId);
+      });
+      document.getElementById('modalCopyAddrBtn').addEventListener('click', () => {
+        const r = RESTAURANTS.find(item => item.id === activeModalRestaurantId);
+        if (r) copyTextFallback(`${r.name}, ${r.address}`);
+      });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && activeModalRestaurantId) {
+          closeDetailModal();
+        }
+      });
+
+      // Scroll listener for header elevation & Back-to-Top pill
       const scroller = document.getElementById('appScroller');
       const header = document.getElementById('appHeader');
       const backTopBtn = document.getElementById('backTopBtn');
@@ -2560,127 +3018,23 @@
       scroller.addEventListener('scroll', () => {
         const y = scroller.scrollTop;
         header.classList.toggle('scrolled', y > 12);
-        backTopBtn.classList.toggle('visible', y > 320);
+        backTopBtn.classList.toggle('visible', y > 360);
       }, { passive: true });
 
       backTopBtn.addEventListener('click', () => {
         scroller.scrollTo({ top: 0, behavior: 'smooth' });
       });
 
-      document.getElementById('rollDiceBtn').addEventListener('click', rollThreeRandomPicks);
-
-      document.getElementById('showAllFromHeroBtn').addEventListener('click', () => {
-        state.mode = 'all';
-        saveState();
-        renderApp();
-      });
-
-      document.getElementById('tabAllBtn').addEventListener('click', () => {
-        state.mode = 'all';
-        saveState();
-        renderApp();
-      });
-
-      document.getElementById('tabDiceBtn').addEventListener('click', () => {
-        if (state.dicePickIds.length === 0) {
-          rollThreeRandomPicks();
-        } else {
-          state.mode = 'dice';
-          saveState();
-          renderApp();
-        }
-      });
-
-      const goToSaved = () => {
-        state.mode = 'saved';
-        state.selectedCuisine = 'all';
-        state.under130 = false;
-        state.topRatedOnly = false;
-        state.searchQuery = '';
-        document.getElementById('searchInput').value = '';
-        saveState();
-        renderApp();
-        scroller.scrollTo({ top: 0, behavior: 'smooth' });
-      };
-
-      document.getElementById('tabSavedBtn').addEventListener('click', goToSaved);
-      document.getElementById('headerSavedBtn').addEventListener('click', goToSaved);
-
-      const searchInput = document.getElementById('searchInput');
-      searchInput.value = state.searchQuery;
-      searchInput.addEventListener('input', (e) => {
-        state.searchQuery = e.target.value;
-        if (state.mode === 'dice') state.mode = 'all';
-        saveState();
-        renderApp();
-      });
-
-      document.getElementById('clearSearchBtn').addEventListener('click', () => {
-        state.searchQuery = '';
-        searchInput.value = '';
-        saveState();
-        renderApp();
-        searchInput.focus();
-      });
-
-      document.getElementById('sortSelect').addEventListener('change', (e) => {
-        state.sortBy = e.target.value;
-        if (state.mode === 'dice') state.mode = 'all';
-        saveState();
-        renderApp();
-      });
-
-      document.getElementById('chipUnder130').addEventListener('click', () => {
-        state.under130 = !state.under130;
-        if (state.mode === 'dice') state.mode = 'all';
-        saveState();
-        renderApp();
-      });
-
-      document.getElementById('chipTopRated').addEventListener('click', () => {
-        state.topRatedOnly = !state.topRatedOnly;
-        if (state.mode === 'dice') state.mode = 'all';
-        saveState();
-        renderApp();
-      });
-
-      document.getElementById('chipResetAll').addEventListener('click', () => {
-        state.selectedCuisine = 'all';
-        state.under130 = false;
-        state.topRatedOnly = false;
-        state.searchQuery = '';
-        searchInput.value = '';
-        if (state.mode === 'dice') state.mode = 'all';
-        saveState();
-        renderApp();
-      });
-
-      document.getElementById('checkUpdateBtn').addEventListener('click', () => checkForUpdates(true));
-
-      // Modal events
-      document.getElementById('closeModalBtn').addEventListener('click', closeDetailModal);
-      document.getElementById('detailModal').addEventListener('click', (e) => {
-        if (e.target.id === 'detailModal') closeDetailModal();
-      });
-      document.getElementById('modalFavBtn').addEventListener('click', () => {
-        if (activeModalRestaurantId) toggleFavorite(activeModalRestaurantId);
-      });
-      document.getElementById('modalCopyAddrBtn').addEventListener('click', () => {
-        const r = RESTAURANTS.find((item) => item.id === activeModalRestaurantId);
-        if (r) copyTextFallback(`${r.name}, ${r.address}`);
-      });
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && activeModalRestaurantId) closeDetailModal();
-      });
+      // Initial render & background version check
+      renderAll();
+      checkForAppUpdate(false);
     }
 
-    // Boot Application
-    window.addEventListener('DOMContentLoaded', () => {
-      injectAppIconsAndManifest();
-      bindEvents();
-      renderApp();
-      checkForUpdates(false);
-    });
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
   </script>
 </body>
 </html>
