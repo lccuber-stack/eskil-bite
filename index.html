@@ -68,28 +68,29 @@
     #appScroller {
       width: 100%;
       height: 100dvh;
+      min-height: 100dvh;
       overflow-y: auto;
       overflow-x: hidden;
       -webkit-overflow-scrolling: touch;
       overscroll-behavior-y: contain;
-      padding-bottom: calc(88px + var(--safe-bottom));
+      padding-bottom: calc(20px + var(--safe-bottom));
     }
 
-    /* Sticky Glass Header */
+    /* Crisp Solid Sticky Header (Avoids iOS Safari GPU backdrop-blur fuzziness) */
     .app-header {
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(8, 12, 20, 0.86);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      background-color: #080c14;
       border-bottom: 1px solid var(--border-subtle);
-      padding: calc(11px + var(--safe-top)) calc(16px + var(--safe-right)) 11px calc(16px + var(--safe-left));
-      transition: box-shadow 0.22s ease, background-color 0.22s ease;
+      padding: calc(8px + var(--safe-top)) calc(14px + var(--safe-right)) 9px calc(14px + var(--safe-left));
+      transform: translateZ(0);
+      -webkit-transform: translateZ(0);
+      transition: box-shadow 0.2s ease, border-color 0.2s ease;
     }
     .app-header.scrolled {
-      background: rgba(8, 12, 20, 0.94);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+      border-bottom-color: rgba(148, 163, 184, 0.22);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
     }
 
     .header-inner {
@@ -98,28 +99,27 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 10px;
       min-width: 0;
     }
 
     .brand-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 13px;
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
       background: linear-gradient(145deg, #fbbf24 0%, #f59e0b 52%, #d97706 100%);
       color: #080c14;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.32), inset 0 1px 1px rgba(255, 255, 255, 0.45);
-      border: 1px solid rgba(254, 243, 199, 0.35);
+      border: 1px solid rgba(254, 243, 199, 0.4);
     }
 
     .brand-text {
@@ -128,13 +128,11 @@
 
     .brand-title {
       margin: 0;
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 800;
       letter-spacing: -0.02em;
       color: var(--text-primary);
-      display: flex;
-      align-items: center;
-      gap: 6px;
+      line-height: 1.2;
     }
 
     .brand-sub {
@@ -198,31 +196,31 @@
     .main-wrap {
       max-width: 1080px;
       margin: 0 auto;
-      padding: 14px calc(14px + var(--safe-right)) 24px calc(14px + var(--safe-left));
+      padding: 10px calc(12px + var(--safe-right)) 16px calc(12px + var(--safe-left));
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 10px;
     }
 
     /* Hero / Dice Banner */
     .hero-card {
       background: radial-gradient(120% 140% at 0% 0%, rgba(245, 158, 11, 0.08) 0%, rgba(16, 22, 34, 0.96) 55%, rgba(11, 16, 26, 0.98) 100%);
       border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      padding: 16px 18px;
+      border-radius: 16px;
+      padding: 12px 14px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+      gap: 10px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
     }
 
     .hero-info {
       display: flex;
       flex-direction: column;
-      gap: 4px;
-      min-width: 210px;
+      gap: 3px;
+      min-width: 200px;
       flex: 1;
     }
 
@@ -448,7 +446,7 @@
     .cuisine-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 7px;
+      gap: 6px;
     }
     @media (min-width: 520px) {
       .cuisine-grid {
@@ -469,8 +467,8 @@
       font-family: inherit;
       font-size: 12px;
       font-weight: 600;
-      padding: 9px 10px;
-      border-radius: 12px;
+      padding: 7px 9px;
+      border-radius: 10px;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -1069,7 +1067,7 @@
           </div>
           <div class="brand-text">
             <h1 class="brand-title">EskilBite</h1>
-            <p class="brand-sub">Eskilstuna 4.0★+ Lunch Guide • 2026</p>
+            <p class="brand-sub">Eskilstuna 4.0★+ • 2026</p>
           </div>
         </div>
         <div class="header-actions">
@@ -1078,7 +1076,7 @@
             <span>Saved (<span id="headerSavedCount">0</span>)</span>
           </button>
           <button id="checkUpdateBtn" type="button" class="btn-pill btn-version" title="Check for updates">
-            <span id="versionLabel">v1.9.0</span>
+            <span id="versionLabel">v1.9.1</span>
           </button>
         </div>
       </div>
@@ -1217,7 +1215,7 @@
     // ==========================================
     // 1. VERSION & SCHEMA CONFIGURATION
     // ==========================================
-    const APP_VERSION = 'v1.9.0';
+    const APP_VERSION = 'v1.9.1';
     const STORAGE_KEY = 'eskilbite_state_v5';
     const SCHEMA_VERSION = 5;
 
